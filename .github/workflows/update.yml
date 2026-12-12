@@ -27,13 +27,18 @@ jobs:
           python-version: '3.12'
 
       - name: Fetch Japan nodes
-        run: python update.py
+        run: |
+          echo "Trigger=$GITHUB_EVENT_NAME commit=$GITHUB_SHA"
+          python -u update.py
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add japan.yaml
+          git add -- japan.yaml
+          if [[ -f history.json && -f pool.json ]]; then
+            git add -- history.json pool.json
+          fi
           if git diff --cached --quiet; then
             echo "No changes"
           else
