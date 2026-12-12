@@ -322,7 +322,7 @@ def classify(row):
 
 def reputation(ips, old, now):
     # Only public VPN Gate IPv4s go to IP-API. Responses supply labels only.
-    # Mobile and proxy are soft flags. Only hosting is excluded from the pool.
+    # Missing or ambiguous labels cannot enter the subscription.
     tags = {}
     pending = []
     for ip in sorted(ips):
@@ -350,7 +350,7 @@ def reputation(ips, old, now):
                 if isinstance(row, dict) and row.get("query") in batch:
                     tags[row["query"]] = (classify(row), now)
         except (OSError, ValueError, TypeError) as exc:
-            print(f"Reputation service unavailable ({type(exc).__name__}). Using ISP rules.")
+            print(f"Reputation service unavailable ({type(exc).__name__}). Excluding IPs without a valid cached label.")
             break
     return tags
 
@@ -385,17 +385,55 @@ def previous_candidates(previous, pool, seen, now, bootstrap):
     return carry
 
 
+def allowed(label):
+    return label == "unflagged"
+
+
+def filter_existing():
+    # On transition, trim the last tested snapshot without claiming new tests.
+    data = load(POOL, {})
+    nodes = data.get("nodes", {})
+    previous = load(OUTPUT, {"proxies": []})["proxies"]
+    if not any(n.get("published") and not allowed(n.get("reputation")) for n in nodes.values()):
+        return False
+    now = int(time.time())
+    chosen = []
+    for p in previous:
+        n = nodes.get(p["server"], {})
+        if (n.get("published") and n.get("port") == p["port"] and eligible(p)
+                and allowed(n.get("reputation")) and n.get("state") == "ok"
+                and 0 <= now - n.get("checked_at", 0) < REPUTATION_TTL
+                and 0 <= now - n.get("last_seen", 0) < CARRY):
+            chosen.append(p)
+    if not chosen:
+        return False
+    ids = {p["server"] for p in chosen}
+    if len(ids) != len(chosen):
+        raise SystemExit("Duplicate IP in snapshot")
+    for ip, n in nodes.items():
+        n["published"] = ip in ids
+    fresh = sum(nodes[ip]["last_seen"] == data["updated_at"] for ip in ids)
+    data.update(source_run_id=data.get("run_id"), tested_at=data["updated_at"],
+                updated_at=now, event=os.getenv("GITHUB_EVENT_NAME", "local"),
+                run_id=os.getenv("GITHUB_RUN_ID"), published=len(ids),
+                fresh=fresh, retained=len(ids)-fresh, mode="filter_existing")
+    save(POOL, data)
+    save(OUTPUT, {"proxies": chosen})
+    print(f"Filtered previous snapshot: {len(previous)} -> {len(ids)} unflagged. No new TCP tests.")
+    return True
+
+
 def priority(pair):
     item, r = pair
-    label = item["reputation"]
-    tier = {"unflagged": 0, "proxy": 1, "unknown": 2, "mobile": 3, "region_mismatch": 4}
-    return (r["failures"], tier.get(label, 5), -r["success_rate"],
+    return (r["failures"], -r["success_rate"],
             r["avg_ms"] if r["avg_ms"] is not None else 99999,
             -item.get("score", 0), item.get("ping", 9999), -item.get("speed", 0),
             -item.get("uptime", 0), item.get("sessions", 0), r["ip"])
 
 
 def update():
+    if filter_existing():
+        return
     current, seen, rejected = collect()
     now = int(time.time())
     history = keep_recent(load(HISTORY, {}), now)
@@ -415,13 +453,13 @@ def update():
     tags = reputation(good, old_pool, now)
     print("Network labels:", {tag: sum(val[0] == tag for val in tags.values())
                               for tag in sorted({val[0] for val in tags.values()})})
-    tests = {ip: item for ip, item in good.items() if tags[ip][0] not in ("hosting", "region_mismatch")}
+    tests = {ip: item for ip, item in good.items() if allowed(tags[ip][0])}
     with ThreadPoolExecutor(max_workers=8) as workers:
         results = dict(zip(tests, workers.map(tcp_health, [x["node"] for x in tests.values()])))
     fresh = [result for ip, result in results.items() if ip in current]
     passed = sum(ms is not None for ms, _ in results.values())
     print(f"TCP passed: {passed}/{len(results)}. Retried: {sum(n>1 for _, n in results.values())}")
-    if widespread(fresh):
+    if widespread(fresh or list(results.values())):
         raise SystemExit("Widespread TCP failure. Previous subscription and failure counters unchanged.")
 
     pool = {ip: dict(entry, state="absent", published=False) for ip, entry in old_pool.items()}
@@ -432,7 +470,6 @@ def update():
     for ip, item in good.items():
         node = item["node"]
         label, ts = tags[ip]
-        item["reputation"] = label
         last = item.get("last_seen", now)
         pool[ip] = dict(port=node["port"], isp=providers[ip], last_seen=last,
                         reputation=label, checked_at=ts, published=False, state=label)
@@ -452,7 +489,7 @@ def update():
     selected.sort(key=priority)
     proxies = [item["node"] for item, _ in selected]
     if (not proxies or len({p["server"] for p in proxies}) != len(proxies)
-            or not all(eligible(p) for p in proxies)):
+            or not all(eligible(p) and allowed(pool[p["server"]]["reputation"]) for p in proxies)):
         raise SystemExit("Invalid result. No files replaced.")
     retained = sum(p["server"] not in current for p in proxies)
     print(f"Total Japanese IPs: {len(seen)}. Blocked IPs: {len(rejected)}. TCP candidates: {len(current)}")
@@ -479,6 +516,8 @@ def self_test():
     assert is_blocked("219.100.37.4", {})
     data = dict(status="success", countryCode="JP", hosting=False, proxy=False, mobile=False)
     assert classify(data) == "unflagged" and classify({}) == "unknown"
+    assert allowed(classify(data))
+    assert not any(allowed(t) for t in ("proxy", "mobile", "hosting", "region_mismatch", "unknown", None))
     for tag in ("mobile", "hosting", "proxy"):
         assert classify(dict(data, **{tag: True})) == tag
     assert classify(dict(data, countryCode="US")) == "region_mismatch"
