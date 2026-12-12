@@ -1,5 +1,8 @@
 import base64
 import csv
+import os
+import sys
+from datetime import datetime, timezone
 import io
 import json
 import re
@@ -50,9 +53,12 @@ BLOCK_WORDS = (
     "datacenter"
 )
 
-nodes = {}
-seen = set()
-rejected = set()
+HISTORY = Path("history.json")
+POOL = Path("pool.json")
+DAY = 86400
+CARRY = 6 * 3600  # Revalidate recently advertised exits only.
+RETENTION = 7 * DAY
+REPUTATION_TTL = 6 * 3600
 
 
 def number(row, field, default=0):
@@ -65,7 +71,7 @@ def number(row, field, default=0):
 def is_blocked(ip, row):
     address = ipaddress.ip_address(ip)
 
-    if not address.is_global:
+    if address.version != 4 or not address.is_global or address.is_multicast:
         return True
 
     if any(address in net for net in BLOCK_NETS):
@@ -97,7 +103,7 @@ def get_isp(ip):
     return None
 
 
-def build_node(row):
+def build_node(row, rejected):
     ip = row.get("IP")
     config = row.get("OpenVPN_ConfigData_Base64")
 
@@ -119,7 +125,7 @@ def build_node(row):
         r"(?m)^remote\s+\S+\s+(\d+)", ovpn
     )
 
-    if not remote:
+    if not remote or not 1 <= int(remote.group(1)) <= 65535:
         return None
 
     if "<tls-auth>" in ovpn or "<tls-crypt>" in ovpn:
@@ -153,7 +159,7 @@ def build_node(row):
             value = value.replace("\r\n", "\n")
             node[tag] = value.strip() + "\n"
 
-    if not all(k in node for k in ("ca", "cert", "key")):
+    if not all(node.get(k, "").startswith("-----BEGIN ") for k in ("ca", "cert", "key")):
         return None
 
     return {
@@ -166,122 +172,329 @@ def build_node(row):
     }
 
 
-for attempt in range(5):
-    try:
-        req = urllib.request.Request(
-            API,
-            headers={"User-Agent": "Mozilla/5.0"}
-        )
-
-        with urllib.request.urlopen(req, timeout=60) as response:
-            text = response.read().decode("utf-8-sig")
-
-        lines = text.splitlines()
-
-        start = next(
-            i for i, line in enumerate(lines)
-            if line.startswith("#HostName")
-        )
-
-        reader = csv.DictReader(
-            io.StringIO(
-                "\n".join(lines[start:]).lstrip("#")
+def collect():
+    nodes, seen, rejected = {}, set(), set()
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(
+                API,
+                headers={"User-Agent": "Mozilla/5.0"}
             )
-        )
 
-        for row in reader:
-            if row.get("CountryShort") != "JP":
-                continue
+            with urllib.request.urlopen(req, timeout=60) as response:
+                text = response.read(8_000_000).decode("utf-8-sig")
 
-            ip = row.get("IP")
+            lines = text.splitlines()
 
-            if not ip:
-                continue
+            start = next(
+                i for i, line in enumerate(lines)
+                if line.startswith("#HostName")
+            )
 
-            seen.add(ip)
+            reader = csv.DictReader(
+                io.StringIO(
+                    "\n".join(lines[start:]).lstrip("#")
+                )
+            )
 
-            try:
-                item = build_node(row)
+            for row in reader:
+                if row.get("CountryShort") != "JP":
+                    continue
 
-                if item:
-                    nodes[ip] = item
+                ip = row.get("IP")
 
-            except Exception:
-                continue
+                if not ip:
+                    continue
 
-        print(
-            f"Fetch {attempt + 1}: "
-            f"JP={len(seen)}, "
-            f"TCP candidates={len(nodes)}, "
-            f"blocked={len(rejected)}"
-        )
+                seen.add(ip)
 
-    except Exception as e:
-        print(f"Fetch failed: {e}")
+                try:
+                    item = build_node(row, rejected)
 
-    if attempt < 4:
-        time.sleep(15)
+                    if item:
+                        nodes[ip] = item
 
+                except (ValueError, TypeError):
+                    continue
 
-def residential_check(item):
-    ip, data = item
-    isp = get_isp(ip)
+            print(
+                f"Fetch {attempt + 1}: "
+                f"JP={len(seen)}, "
+                f"TCP candidates={len(nodes)}, "
+                f"blocked={len(rejected)}"
+            )
 
-    if not isp:
-        print(f"Skipped unknown ISP: {ip}")
-        return None
+        except (OSError, ValueError, StopIteration, csv.Error) as e:
+            print(f"Fetch failed: {type(e).__name__}")
 
-    data["isp"] = isp
-    print(f"Residential candidate: {ip} {isp}")
-
-    return data
+        if attempt < 4:
+            time.sleep(15)
 
 
-with ThreadPoolExecutor(max_workers=12) as pool:
-    checked = list(
-        pool.map(residential_check, nodes.items())
-    )
+    for ip in rejected:
+        nodes.pop(ip, None)
+    if not nodes:
+        raise SystemExit("No usable JP configurations. Keeping previous files.")
+    return nodes, seen, rejected
 
-qualified = [item for item in checked if item]
 
-qualified.sort(
-    key=lambda item: (
-        -item["score"],
-        item["ping"],
-        -item["speed"],
-        -item["uptime"],
-        item["sessions"]
-    )
-)
+def endpoint(node):
+    return f"{node['server']}:{node['port']}"
 
-if not qualified:
-    raise SystemExit(
-        "No residential candidates. Keep previous file."
-    )
 
-result = {
-    "proxies": [
-        item["node"] for item in qualified
-    ]
-}
+def eligible(node):
+    return (not is_blocked(node["server"], {}) and node["type"] == "openvpn"
+            and node["proto"] == "tcp" and node["dialer-proxy"] == "前置"
+            and node["name"] == "JP-" + node["server"]
+            and isinstance(node["port"], int) and 1 <= node["port"] <= 65535
+            and all(node.get(k) for k in ("ca", "cert", "key")))
 
-temporary = OUTPUT.with_suffix(".tmp")
 
-temporary.write_text(
-    json.dumps(
-        result,
-        ensure_ascii=False,
-        indent=2
-    ),
-    encoding="utf-8"
-)
+def tcp_health(node, connect=socket.create_connection, sleep=time.sleep):
+    # Only the relay's single advertised OpenVPN port. No user credentials.
+    if not eligible(node):
+        raise ValueError("Unexpected relay configuration")
+    for attempt in range(1, 4):
+        try:
+            start = time.monotonic()
+            with connect((node["server"], node["port"]), timeout=5):
+                return round((time.monotonic() - start) * 1000), attempt
+        except OSError:
+            if attempt < 3:
+                sleep(2 * attempt)
+    return None, 3
 
-temporary.replace(OUTPUT)
 
-print(f"Total Japanese IPs: {len(seen)}")
-print(f"Blocked IPs: {len(rejected)}")
-print(f"TCP candidates: {len(nodes)}")
-print(
-    f"Generated {len(qualified)} "
-    "Japanese residential candidates."
-)
+def record(old, node, isp, now, seen_at, result):
+    ms, tries = result
+    ok = ms is not None
+    recent = (old.get("recent_ms", []) + [ms])[-24:]
+    passed = [x for x in recent if x is not None]
+    rate = len(passed) / len(recent)
+    grade = ("new" if len(recent) < 5 else "S" if rate >= .90 else
+             "A" if rate >= .75 else "B" if rate >= .50 else
+             "C" if rate >= .25 else "D")
+    fails = 0 if ok else old.get("failures", 0) + 1
+    return dict(ip=node["server"], port=node["port"], isp=isp,
+                first_seen=old.get("first_seen", seen_at), last_seen=seen_at,
+                last_test=now, last_ok=now if ok else old.get("last_ok"),
+                checks=old.get("checks", 0)+1, passes=old.get("passes", 0)+int(ok),
+                failures=fails, attempts=tries, recent_ms=recent, grade=grade,
+                success_rate=round(rate, 4), last_ms=ms,
+                avg_ms=round(sum(passed)/len(passed), 1) if passed else None)
+
+
+def state(r):
+    n = r["failures"]
+    return ("suspended" if n >= 6 else "watch" if n >= 3 else
+            "deprioritized" if n >= 2 else "retry" if n else "ok")
+
+
+def widespread(results):
+    count = sum(ms is not None for ms, _ in results)
+    return count == 0 or (len(results) >= 5 and count * 5 < len(results))
+
+
+def keep_recent(records, now):
+    return {k: r for k, r in records.items() if 0 <= now-r["last_seen"] < RETENTION}
+
+
+def classify(row):
+    flags = ("proxy", "hosting", "mobile")
+    if (row.get("status") != "success" or not row.get("countryCode")
+            or not all(isinstance(row.get(k), bool) for k in flags)):
+        return "unknown"
+    if row["countryCode"] != "JP":
+        return "region_mismatch"
+    if row["hosting"]:
+        return "hosting"
+    if row["mobile"]:
+        return "mobile"
+    return "proxy" if row["proxy"] else "unflagged"
+
+
+def reputation(ips, old, now):
+    # Only public VPN Gate IPv4s go to IP-API. Responses supply labels only.
+    # Mobile and proxy are soft flags. Only hosting is excluded from the pool.
+    tags = {}
+    pending = []
+    for ip in sorted(ips):
+        entry = old.get(ip, {})
+        if (entry.get("reputation") not in (None, "unknown")
+                and 0 <= now-entry.get("checked_at", 0) < REPUTATION_TTL):
+            tags[ip] = (entry["reputation"], entry["checked_at"])
+        else:
+            tags[ip] = ("unknown", now)
+            pending.append(ip)
+    url = "http://ip-api.com/batch?fields=query,status,countryCode,proxy,hosting,mobile"
+    deadline = time.monotonic() + 20
+    for start in range(0, min(len(pending), 500), 100):
+        if time.monotonic() >= deadline:
+            break
+        batch = pending[start:start+100]
+        req = urllib.request.Request(url, data=json.dumps(batch).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=8) as response:
+                rows = json.loads(response.read(150000))
+            if not isinstance(rows, list):
+                break
+            for row in rows:
+                if isinstance(row, dict) and row.get("query") in batch:
+                    tags[row["query"]] = (classify(row), now)
+        except (OSError, ValueError, TypeError) as exc:
+            print(f"Reputation service unavailable ({type(exc).__name__}). Using ISP rules.")
+            break
+    return tags
+
+
+def load(path, default):
+    if not path.exists():
+        return default
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"Invalid state file {path}")
+    return value
+
+
+def save(path, value):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
+def previous_candidates(previous, pool, seen, now, bootstrap):
+    # Disappearance from a sample is not evidence of a failed connection.
+    # A short carry window limits exposure to dynamically reassigned addresses.
+    carry = {}
+    for node in previous:
+        ip = node["server"]
+        if ip in seen or not eligible(node):
+            continue
+        meta = pool.get(ip, {})
+        last = meta.get("last_seen", bootstrap)
+        if 0 <= now-last < CARRY and meta.get("port", node["port"]) == node["port"]:
+            carry[ip] = {"node": node, "last_seen": last, "old_isp": meta.get("isp")}
+    return carry
+
+
+def priority(pair):
+    item, r = pair
+    label = item["reputation"]
+    tier = {"unflagged": 0, "proxy": 1, "unknown": 2, "mobile": 3, "region_mismatch": 4}
+    return (r["failures"], tier.get(label, 5), -r["success_rate"],
+            r["avg_ms"] if r["avg_ms"] is not None else 99999,
+            -item.get("score", 0), item.get("ping", 9999), -item.get("speed", 0),
+            -item.get("uptime", 0), item.get("sessions", 0), r["ip"])
+
+
+def update():
+    current, seen, rejected = collect()
+    now = int(time.time())
+    history = keep_recent(load(HISTORY, {}), now)
+    old_pool = keep_recent(load(POOL, {}).get("nodes", {}), now)
+    previous = load(OUTPUT, {"proxies": []})["proxies"]
+    # First migration only: conservative publication time of main/f2c7bab (UTC).
+    bootstrap = int(datetime(2026, 12, 12, 1, 13, tzinfo=timezone.utc).timestamp()) if not POOL.exists() else 0
+    candidates = previous_candidates(previous, old_pool, seen, now, bootstrap)
+    candidates.update(current)
+    with ThreadPoolExecutor(max_workers=10) as workers:
+        providers = dict(zip(candidates, workers.map(get_isp, candidates)))
+    good = {ip: item for ip, item in candidates.items()
+            if providers[ip] and item.get("old_isp") in (None, providers[ip])}
+    if not any(ip in current for ip in good):
+        raise SystemExit("No fresh ISP matches. Keeping previous files.")
+
+    tags = reputation(good, old_pool, now)
+    print("Network labels:", {tag: sum(val[0] == tag for val in tags.values())
+                              for tag in sorted({val[0] for val in tags.values()})})
+    tests = {ip: item for ip, item in good.items() if tags[ip][0] not in ("hosting", "region_mismatch")}
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        results = dict(zip(tests, workers.map(tcp_health, [x["node"] for x in tests.values()])))
+    fresh = [result for ip, result in results.items() if ip in current]
+    passed = sum(ms is not None for ms, _ in results.values())
+    print(f"TCP passed: {passed}/{len(results)}. Retried: {sum(n>1 for _, n in results.values())}")
+    if widespread(fresh):
+        raise SystemExit("Widespread TCP failure. Previous subscription and failure counters unchanged.")
+
+    pool = {ip: dict(entry, state="absent", published=False) for ip, entry in old_pool.items()}
+    for ip in seen.intersection(pool):
+        if ip not in good:
+            pool[ip]["state"] = "blocked" if ip in rejected else "not_qualified"
+    selected = []
+    for ip, item in good.items():
+        node = item["node"]
+        label, ts = tags[ip]
+        item["reputation"] = label
+        last = item.get("last_seen", now)
+        pool[ip] = dict(port=node["port"], isp=providers[ip], last_seen=last,
+                        reputation=label, checked_at=ts, published=False, state=label)
+        if ip not in tests:
+            continue
+        key = endpoint(node)
+        old = history.get(key, {})
+        if old.get("isp") != providers[ip]:
+            old = {}
+        row = record(old, node, providers[ip], now, last, results[ip])
+        history[key] = row
+        status = state(row)
+        publish = status != "suspended"
+        if ip not in current and status != "ok":
+            # A recent healthy old IP gets one grace round, never a new last_seen.
+            publish = bool(row["last_ok"]) and row["failures"] == 1
+        pool[ip].update(state=status, published=publish)
+        if publish:
+            selected.append((item, row))
+    selected.sort(key=priority)
+    proxies = [item["node"] for item, _ in selected]
+    if (not proxies or len({p["server"] for p in proxies}) != len(proxies)
+            or not all(eligible(p) for p in proxies)):
+        raise SystemExit("Invalid result. No files replaced.")
+    retained = sum(p["server"] not in current for p in proxies)
+    print(f"Total Japanese IPs: {len(seen)}. Blocked IPs: {len(rejected)}. TCP candidates: {len(current)}")
+    print(f"Generated {len(proxies)} Japanese residential candidates. Fresh: {len(proxies)-retained}, carried: {retained}")
+    print(f"History: {len(history)} endpoints. Suspended: {sum(r['state']=='suspended' for r in pool.values())}")
+    save(HISTORY, dict(sorted(history.items())))
+    save(POOL, dict(updated_at=now, event=os.getenv("GITHUB_EVENT_NAME", "local"),
+                    run_id=os.getenv("GITHUB_RUN_ID"), fresh=len(proxies)-retained,
+                    retained=retained, tcp_passed=passed, tcp_tested=len(results),
+                    published=len(proxies), nodes=dict(sorted(pool.items()))))
+    save(OUTPUT, {"proxies": proxies})
+
+
+def self_test():
+    from contextlib import nullcontext
+    from unittest.mock import Mock
+    sample = dict(server="1.1.1.1", port=443, name="JP-1.1.1.1", type="openvpn",
+                  proto="tcp", ca="test", cert="test", key="test", **{"dialer-proxy": "前置"})
+    # Tests use a mock connector only. No packets or DNS queries are sent.
+    connector = Mock(side_effect=[TimeoutError(), OSError(), nullcontext()])
+    assert tcp_health(sample, connector, Mock())[1] == connector.call_count == 3
+    assert tcp_health(sample, Mock(side_effect=TimeoutError()), Mock()) == (None, 3)
+    assert not eligible(dict(sample, server="127.0.0.1", name="JP-127.0.0.1"))
+    assert is_blocked("219.100.37.4", {})
+    data = dict(status="success", countryCode="JP", hosting=False, proxy=False, mobile=False)
+    assert classify(data) == "unflagged" and classify({}) == "unknown"
+    for tag in ("mobile", "hosting", "proxy"):
+        assert classify(dict(data, **{tag: True})) == tag
+    assert classify(dict(data, countryCode="US")) == "region_mismatch"
+    assert widespread([(None, 3)]*8+[(11, 1)]) and not widespread([(10, 1)]*5)
+    row = {}
+    for i in range(1, 7):
+        row = record(row, sample, "test", i, i, (None, 3))
+        assert (state(row) == "suspended") == (i >= 6)
+    for i in range(7, 32):
+        row = record(row, sample, "test", i, i, (30, 1))
+        assert state(row) == "ok"
+    assert len(row["recent_ms"]) == 24 and row["grade"] == "S" and row["checks"] == 31
+    assert not keep_recent({"a": row}, 31+RETENTION)
+    assert previous_candidates([sample], {}, set(), 120, 100)
+    assert not previous_candidates([sample], {}, set(), CARRY+100, 100)
+    assert not previous_candidates([sample], {}, {sample["server"]}, 120, 100)
+    print("Self-test passed: retries, network labels, outage protection, recovery, rolling stats, dedup and expiry")
+
+
+if __name__ == "__main__":
+    self_test()
+    if "--self-test" not in sys.argv:
+        update()
