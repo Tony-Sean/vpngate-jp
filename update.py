@@ -290,6 +290,13 @@ def state(r):
             "deprioritized" if n >= 2 else "retry" if n else "ok")
 
 
+def publishable(row, fresh):
+    # Unproven endpoints stay in history until their first successful check.
+    if row["last_ok"] is None or state(row) == "suspended":
+        return False
+    return fresh or row["failures"] <= 1
+
+
 def widespread(results):
     count = sum(ms is not None for ms, _ in results)
     return count == 0 or (len(results) >= 5 and count * 5 < len(results))
@@ -438,10 +445,7 @@ def update():
         row = record(old, node, providers[ip], now, last, results[ip])
         history[key] = row
         status = state(row)
-        publish = status != "suspended"
-        if ip not in current and status != "ok":
-            # A recent healthy old IP gets one grace round, never a new last_seen.
-            publish = bool(row["last_ok"]) and row["failures"] == 1
+        publish = publishable(row, ip in current)
         pool[ip].update(state=status, published=publish)
         if publish:
             selected.append((item, row))
@@ -483,10 +487,17 @@ def self_test():
     for i in range(1, 7):
         row = record(row, sample, "test", i, i, (None, 3))
         assert (state(row) == "suspended") == (i >= 6)
+        assert not publishable(row, True) and not publishable(row, False)
     for i in range(7, 32):
         row = record(row, sample, "test", i, i, (30, 1))
         assert state(row) == "ok"
     assert len(row["recent_ms"]) == 24 and row["grade"] == "S" and row["checks"] == 31
+    assert publishable(row, True) and publishable(row, False)
+    failing = row
+    for i in range(1, 7):
+        failing = record(failing, sample, "test", 31+i, 31+i, (None, 3))
+        assert publishable(failing, True) == (i < 6)
+        assert publishable(failing, False) == (i == 1)
     assert not keep_recent({"a": row}, 31+RETENTION)
     assert previous_candidates([sample], {}, set(), 120, 100)
     assert not previous_candidates([sample], {}, set(), CARRY+100, 100)
