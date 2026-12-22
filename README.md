@@ -1,2 +1,10 @@
 # vpngate-jp
-VPN Gate 日本节点自动更新订阅
+
+VPN Gate 日本和韩国公开节点的自动更新订阅。
+
+- `japan.yaml` 保留原有日本订阅地址。
+- `korea.yaml` 提供韩国节点订阅。
+- GitHub Actions 每小时第 13 分和第 43 分运行一次。
+- 节点先经过国家、信誉和 TCP 测活筛选，刷新失败时保留上一份有效输出。
+
+手机或 Clash 客户端可分别订阅 `japan.yaml` 与 `korea.yaml`。两份输出来自 VPN Gate 志愿者节点，节点地址会随上游变化。

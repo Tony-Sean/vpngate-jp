@@ -1,4 +1,4 @@
-name: Update VPN Gate Japan
+name: Update VPN Gate Japan and Korea
 
 on:
   workflow_dispatch:
@@ -9,14 +9,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: vpngate-jp-update
+  group: vpngate-jp-kr-update
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,22 +25,33 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch Japan nodes
-        run: |
-          echo "Trigger=$GITHUB_EVENT_NAME commit=$GITHUB_SHA"
-          python -u update.py
+      - name: Run offline self-tests
+        run: python -u update_dual.py --self-test
+
+      - name: Update Japan
+        env:
+          VPNGATE_COUNTRY: JP
+          VPNGATE_OUTPUT: japan.yaml
+          VPNGATE_HISTORY: history.json
+          VPNGATE_POOL: pool.json
+        run: python -u update_dual.py
+
+      - name: Update Korea
+        env:
+          VPNGATE_COUNTRY: KR
+          VPNGATE_OUTPUT: korea.yaml
+          VPNGATE_HISTORY: history-kr.json
+          VPNGATE_POOL: pool-kr.json
+        run: python -u update_dual.py
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- japan.yaml
-          if [[ -f history.json && -f pool.json ]]; then
-            git add -- history.json pool.json
-          fi
+          git add -- japan.yaml korea.yaml history.json history-kr.json pool.json pool-kr.json update_dual.py .github/workflows/update.yml README.md
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update VPN Gate Japan nodes"
+            git commit -m "Update VPN Gate Japan and Korea nodes"
             git push
           fi
