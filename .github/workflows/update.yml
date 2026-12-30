@@ -33,6 +33,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install OpenVPN for connection verification
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends openvpn
+          openvpn --version | head -n 1
       - name: Run offline self-tests
         id: selftest
         run: |
@@ -97,6 +102,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install OpenVPN for connection verification
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends openvpn
+          openvpn --version | head -n 1
       - name: Run offline and regression tests
         id: selftest
         run: |
@@ -130,5 +140,8 @@ jobs:
               assert len({p['server'] for p in nodes}) == len(nodes), path
               assert all(p['name'].startswith(prefix) and p['type'] == 'openvpn'
                          and p['proto'] == 'tcp' and p['dialer-proxy'] == '前置' for p in nodes), path
-              print(path, len(nodes), 'compatible nodes')
+              pool = json.load(open('pool.json' if prefix == 'JP-' else 'pool-kr.json'))
+              assert pool['openvpn_passed'] > 0 and pool['openvpn_tested'] >= pool['openvpn_passed'], path
+              assert all(pool['nodes'][p['server']]['openvpn_last_ms'] is not None or (pool['nodes'][p['server']]['openvpn_failures'] == 1 and pool['nodes'][p['server']]['openvpn_last_ok'] is not None) for p in nodes), path
+              print(path, len(nodes), 'compatible nodes; OpenVPN initialized', pool['openvpn_passed'], '/', pool['openvpn_tested'])
           PY
