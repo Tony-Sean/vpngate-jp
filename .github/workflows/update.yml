@@ -2,11 +2,16 @@ name: Update VPN Gate Japan and Korea
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - update_dual.py
+      - .github/workflows/update.yml
+      - test_update_dual.py
   schedule:
     - cron: '13,43 * * * *'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: vpngate-jp-kr-update
@@ -14,6 +19,9 @@ concurrency:
 
 jobs:
   update:
+    permissions:
+      contents: write
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -26,9 +34,16 @@ jobs:
           python-version: '3.12'
 
       - name: Run offline self-tests
-        run: python -u update_dual.py --self-test
+        id: selftest
+        run: |
+          VPNGATE_COUNTRY=JP python -u update_dual.py --self-test
+          VPNGATE_COUNTRY=KR python -u update_dual.py --self-test
+          VPNGATE_COUNTRY=JP python -u test_update_dual.py
+          VPNGATE_COUNTRY=KR python -u test_update_dual.py
 
       - name: Update Japan
+        id: japan
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
         env:
           VPNGATE_COUNTRY: JP
           VPNGATE_OUTPUT: japan.yaml
@@ -37,6 +52,8 @@ jobs:
         run: python -u update_dual.py
 
       - name: Update Korea
+        id: korea
+        if: ${{ !cancelled() && steps.selftest.outcome == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
         env:
           VPNGATE_COUNTRY: KR
           VPNGATE_OUTPUT: korea.yaml
@@ -44,14 +61,74 @@ jobs:
           VPNGATE_POOL: pool-kr.json
         run: python -u update_dual.py
 
-      - name: Commit and push
+      - name: Commit successful country updates
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (steps.japan.outcome == 'success' || steps.korea.outcome == 'success') }}
+        env:
+          JP_OUTCOME: ${{ steps.japan.outcome }}
+          KR_OUTCOME: ${{ steps.korea.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- japan.yaml korea.yaml history.json history-kr.json pool.json pool-kr.json update_dual.py .github/workflows/update.yml README.md
+          if [ "$JP_OUTCOME" = success ]; then
+            git add -- japan.yaml history.json pool.json
+          fi
+          if [ "$KR_OUTCOME" = success ]; then
+            git add -- korea.yaml history-kr.json pool-kr.json
+          fi
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update VPN Gate Japan and Korea nodes"
-            git push
+            git commit -m "Update successful VPN Gate country subscriptions"
+            git push origin HEAD:main
           fi
+
+  validate:
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout test revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline and regression tests
+        id: selftest
+        run: |
+          VPNGATE_COUNTRY=JP python -u update_dual.py --self-test
+          VPNGATE_COUNTRY=KR python -u update_dual.py --self-test
+          VPNGATE_COUNTRY=JP python -u test_update_dual.py
+          VPNGATE_COUNTRY=KR python -u test_update_dual.py
+      - name: Live dry-run Japan (no publication)
+        env:
+          VPNGATE_COUNTRY: JP
+          VPNGATE_OUTPUT: japan.yaml
+          VPNGATE_HISTORY: history.json
+          VPNGATE_POOL: pool.json
+        run: python -u update_dual.py
+      - name: Live dry-run Korea (no publication)
+        if: ${{ !cancelled() && steps.selftest.outcome == 'success' }}
+        env:
+          VPNGATE_COUNTRY: KR
+          VPNGATE_OUTPUT: korea.yaml
+          VPNGATE_HISTORY: history-kr.json
+          VPNGATE_POOL: pool-kr.json
+        run: python -u update_dual.py
+      - name: Verify generated subscriptions
+        run: |
+          python - <<'PY'
+          import json
+          for path, prefix in [('japan.yaml', 'JP-'), ('korea.yaml', 'KR-')]:
+              data = json.load(open(path))
+              nodes = data['proxies']
+              assert nodes, path
+              assert len({p['server'] for p in nodes}) == len(nodes), path
+              assert all(p['name'].startswith(prefix) and p['type'] == 'openvpn'
+                         and p['proto'] == 'tcp' and p['dialer-proxy'] == '前置' for p in nodes), path
+              print(path, len(nodes), 'compatible nodes')
+          PY

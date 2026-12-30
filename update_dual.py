@@ -249,7 +249,7 @@ def collect():
     for ip in rejected:
         nodes.pop(ip, None)
     if not nodes:
-        raise SystemExit("No usable JP configurations. Keeping previous files.")
+        raise SystemExit(f"No usable {COUNTRY} configurations. Keeping previous files.")
     return nodes, seen, rejected
 
 
@@ -349,24 +349,34 @@ def reputation(ips, old, now):
             tags[ip] = ("unknown", now)
             pending.append(ip)
     url = "http://ip-api.com/batch?fields=query,status,countryCode,proxy,hosting,mobile"
-    deadline = time.monotonic() + 20
+    deadline = time.monotonic() + 30
     for start in range(0, min(len(pending), 500), 100):
         if time.monotonic() >= deadline:
             break
         batch = pending[start:start+100]
         req = urllib.request.Request(url, data=json.dumps(batch).encode(),
                                      headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=8) as response:
-                rows = json.loads(response.read(150000))
-            if not isinstance(rows, list):
+        for attempt in range(2):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return tags
+            try:
+                with urllib.request.urlopen(req, timeout=min(8, remaining)) as response:
+                    rows = json.loads(response.read(150000))
+                if not isinstance(rows, list):
+                    raise ValueError("Invalid reputation response")
+                for row in rows:
+                    if isinstance(row, dict) and row.get("query") in batch:
+                        tags[row["query"]] = (classify(row), now)
                 break
-            for row in rows:
-                if isinstance(row, dict) and row.get("query") in batch:
-                    tags[row["query"]] = (classify(row), now)
-        except (OSError, ValueError, TypeError) as exc:
-            print(f"Reputation service unavailable ({type(exc).__name__}). Excluding IPs without a valid cached label.")
-            break
+            except (OSError, ValueError, TypeError) as exc:
+                if attempt == 0 and deadline - time.monotonic() > 2:
+                    print(f"Reputation request failed ({type(exc).__name__}); retrying.")
+                    time.sleep(2)
+                    continue
+                print(f"::warning::Reputation service unavailable ({type(exc).__name__}). "
+                      "Excluding IPs without a valid cached label.")
+                return tags
     return tags
 
 
@@ -472,10 +482,16 @@ def update():
     with ThreadPoolExecutor(max_workers=8) as workers:
         results = dict(zip(tests, workers.map(tcp_health, [x["node"] for x in tests.values()])))
     fresh = [result for ip, result in results.items() if ip in current]
+    carried = [result for ip, result in results.items() if ip not in current]
     passed = sum(ms is not None for ms, _ in results.values())
     print(f"TCP passed: {passed}/{len(results)}. Retried: {sum(n>1 for _, n in results.values())}")
-    if widespread(fresh or list(results.values())):
+    print(f"Fresh TCP passed: {sum(ms is not None for ms, _ in fresh)}/{len(fresh)}. "
+          f"Carried TCP passed: {sum(ms is not None for ms, _ in carried)}/{len(carried)}.")
+    if widespread(list(results.values())):
         raise SystemExit("Widespread TCP failure. Previous subscription and failure counters unchanged.")
+    if not fresh or widespread(fresh):
+        print("::warning::Fresh eligible relays are scarce or failing. "
+              "Overall TCP tests passed the outage guard; only reputation-qualified candidates are considered.")
 
     pool = {ip: dict(entry, state="absent", published=False) for ip, entry in old_pool.items()}
     for ip in seen.intersection(pool):
