@@ -9,6 +9,9 @@ import json
 import re
 import time
 import socket
+import shutil
+import subprocess
+import tempfile
 import ipaddress
 import urllib.request
 from pathlib import Path
@@ -280,6 +283,77 @@ def tcp_health(node, connect=socket.create_connection, sleep=time.sleep):
     return None, 3
 
 
+def openvpn_health(node, binary=None):
+    # Build a fixed client command from the validated node fields, never execute
+    # arbitrary upstream config directives. A null device, no routes, no scripts:
+    # this measures authenticated OpenVPN initialization, not tunneled HTTP.
+    if not eligible(node):
+        raise ValueError("Unexpected relay configuration")
+    binary = binary or shutil.which("openvpn")
+    if not binary:
+        raise RuntimeError("OpenVPN executable unavailable; no subscription updated")
+    with tempfile.TemporaryDirectory(prefix="vpngate-check-") as directory:
+        root = Path(directory)
+        for tag in ("ca", "cert", "key"):
+            (root / tag).write_text(node[tag], encoding="utf-8")
+        auth = root / "auth"
+        auth.write_text("vpn\nvpn\n", encoding="utf-8")
+        auth.chmod(0o600)
+        command = [
+            binary, "--client", "--dev", "null", "--proto", "tcp-client",
+            "--remote", node["server"], str(node["port"]), "--nobind",
+            "--ca", str(root / "ca"), "--cert", str(root / "cert"),
+            "--key", str(root / "key"), "--auth-user-pass", str(auth),
+            "--auth-nocache", "--cipher", "AES-128-CBC", "--data-ciphers", "AES-128-CBC",
+            "--data-ciphers-fallback", "AES-128-CBC", "--auth", "SHA1",
+            "--route-nopull", "--route-noexec", "--ifconfig-noexec",
+            "--script-security", "0", "--connect-timeout", "5",
+            "--connect-retry-max", "1", "--tls-exit", "--verb", "3",
+        ]
+        start = time.monotonic()
+        log = root / "output.log"
+        with log.open("wb") as output:
+            proc = subprocess.Popen(command, cwd=directory, stdin=subprocess.DEVNULL,
+                                    stdout=output, stderr=subprocess.STDOUT)
+            try:
+                while True:
+                    with log.open("rb") as incoming:
+                        data = incoming.read(256000)
+                    if b"Initialization Sequence Completed" in data:
+                        return round((time.monotonic() - start) * 1000)
+                    if proc.poll() is not None or time.monotonic() - start >= 15:
+                        return None
+                    time.sleep(0.25)
+            finally:
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=2)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait()
+
+
+def quality_record(old, now, ms):
+    recent = (old.get("openvpn_recent_ms", []) + [ms])[-24:]
+    good = [value for value in recent if value is not None]
+    return dict(openvpn_last_ms=ms, openvpn_recent_ms=recent,
+                openvpn_last_ok=now if ms is not None else old.get("openvpn_last_ok"),
+                openvpn_failures=0 if ms is not None else old.get("openvpn_failures", 0)+1,
+                openvpn_success_rate=round(len(good)/len(recent), 4),
+                openvpn_avg_ms=round(sum(good)/len(good), 1) if good else None)
+
+
+def quality_publishable(row, previous_published, now):
+    # New endpoints must initialize successfully. One transient failure is
+    # tolerated only for an already published, recently verified endpoint.
+    if row["openvpn_last_ms"] is not None:
+        return True
+    last = row["openvpn_last_ok"]
+    return (previous_published and row["openvpn_failures"] == 1
+            and last is not None and 0 <= now-last < CARRY)
+
+
 def record(old, node, isp, now, seen_at, result):
     ms, tries = result
     ok = ms is not None
@@ -450,7 +524,8 @@ def filter_existing():
 
 def priority(pair):
     item, r = pair
-    return (r["failures"], -r["success_rate"],
+    return (r.get("openvpn_failures", 0), -r.get("openvpn_success_rate", 0),
+            r["failures"], -r["success_rate"],
             r["avg_ms"] if r["avg_ms"] is not None else 99999,
             -item.get("score", 0), item.get("ping", 9999), -item.get("speed", 0),
             -item.get("uptime", 0), item.get("sessions", 0), r["ip"])
@@ -493,6 +568,14 @@ def update():
         print("::warning::Fresh eligible relays are scarce or failing. "
               "Overall TCP tests passed the outage guard; only reputation-qualified candidates are considered.")
 
+    tcp_ok = {ip: tests[ip] for ip, result in results.items() if result[0] is not None}
+    with ThreadPoolExecutor(max_workers=6) as workers:
+        ovpn = dict(zip(tcp_ok, workers.map(openvpn_health, [x["node"] for x in tcp_ok.values()])))
+    ovpn_passed = sum(ms is not None for ms in ovpn.values())
+    print(f"OpenVPN initialized: {ovpn_passed}/{len(ovpn)} (null device; no routed traffic)")
+    if widespread([(ms, 1) for ms in ovpn.values()]):
+        raise SystemExit("Widespread OpenVPN initialization failure. Previous subscription and failure counters unchanged.")
+
     pool = {ip: dict(entry, state="absent", published=False) for ip, entry in old_pool.items()}
     for ip in seen.intersection(pool):
         if ip not in good:
@@ -511,10 +594,19 @@ def update():
         if old.get("isp") != providers[ip]:
             old = {}
         row = record(old, node, providers[ip], now, last, results[ip])
+        row.update(quality_record(old, now, ovpn.get(ip)))
         history[key] = row
         status = state(row)
-        publish = publishable(row, ip in current)
-        pool[ip].update(state=status, published=publish)
+        prior = old_pool.get(ip, {})
+        was_published = bool(prior.get("published") and prior.get("port") == node["port"])
+        publish = publishable(row, ip in current) and quality_publishable(row, was_published, now)
+        pool[ip].update(state=status, published=publish,
+                        openvpn_last_ok=row["openvpn_last_ok"],
+                        openvpn_last_ms=row["openvpn_last_ms"],
+                        openvpn_failures=row["openvpn_failures"],
+                        openvpn_success_rate=row["openvpn_success_rate"],
+                        connection_status="verified" if ovpn.get(ip) is not None else
+                        "tcp_failed" if ip not in ovpn else "openvpn_failed")
         if publish:
             selected.append((item, row))
     selected.sort(key=priority)
@@ -530,6 +622,7 @@ def update():
     save(POOL, dict(updated_at=now, event=os.getenv("GITHUB_EVENT_NAME", "local"),
                     run_id=os.getenv("GITHUB_RUN_ID"), fresh=len(proxies)-retained,
                     retained=retained, tcp_passed=passed, tcp_tested=len(results),
+                    openvpn_passed=ovpn_passed, openvpn_tested=len(ovpn),
                     published=len(proxies), nodes=dict(sorted(pool.items()))))
     save(OUTPUT, {"proxies": proxies})
 
