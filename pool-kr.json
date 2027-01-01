@@ -1,14 +1,14 @@
 {
-  "updated_at": 1798776692,
+  "updated_at": 1798778484,
   "event": "workflow_dispatch",
-  "run_id": "53086344031",
-  "fresh": 25,
-  "retained": 42,
-  "tcp_passed": 71,
-  "tcp_tested": 88,
-  "openvpn_passed": 62,
-  "openvpn_tested": 71,
-  "published": 67,
+  "run_id": "53089466039",
+  "fresh": 10,
+  "retained": 59,
+  "tcp_passed": 64,
+  "tcp_tested": 72,
+  "openvpn_passed": 59,
+  "openvpn_tested": 64,
+  "published": 69,
   "nodes": {
     "1.176.240.230": {
       "port": 995,
@@ -95,16 +95,16 @@
     "1.223.216.162": {
       "port": 1363,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
       "checked_at": 1798767698,
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.4706,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.4444,
+      "connection_status": "openvpn_failed"
     },
     "1.223.33.149": {
       "port": 1379,
@@ -203,7 +203,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "1.229.239.249": {
       "port": 995,
@@ -226,11 +226,11 @@
     "1.230.209.219": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798746106,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798746106,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "1.232.152.53": {
       "port": 1897,
@@ -325,7 +325,7 @@
       "reputation": "proxy",
       "checked_at": 1798627294,
       "published": false,
-      "state": "not_qualified"
+      "state": "absent"
     },
     "1.240.128.118": {
       "port": 1323,
@@ -697,11 +697,11 @@
     "110.15.2.128": {
       "port": 1922,
       "isp": "kr-vpngate",
-      "last_seen": 1798765946,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798765946,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "110.15.55.205": {
       "port": 1401,
@@ -916,10 +916,10 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.9444,
+      "openvpn_success_rate": 0.9474,
       "connection_status": "verified"
     },
     "112.146.21.244": {
@@ -1103,8 +1103,8 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2253,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9583,
       "connection_status": "verified"
@@ -1139,7 +1139,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "retry",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 1,
@@ -1162,7 +1162,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 1,
@@ -1257,12 +1257,12 @@
       "last_seen": 1798765946,
       "reputation": "unflagged",
       "checked_at": 1798765946,
-      "published": true,
-      "state": "retry",
+      "published": false,
+      "state": "deprioritized",
       "openvpn_last_ok": 1798774911,
       "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.875,
+      "openvpn_failures": 2,
+      "openvpn_success_rate": 0.7778,
       "connection_status": "tcp_failed"
     },
     "112.163.55.122": {
@@ -1309,8 +1309,8 @@
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2002,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.5833,
       "connection_status": "verified"
@@ -1318,11 +1318,11 @@
     "112.165.31.229": {
       "port": 1682,
       "isp": "kr-vpngate",
-      "last_seen": 1798771280,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798751481,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "112.165.58.179": {
       "port": 995,
@@ -1847,8 +1847,8 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2253,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2254,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -2061,10 +2061,10 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2254,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.5,
+      "openvpn_success_rate": 0.6,
       "connection_status": "verified"
     },
     "114.30.156.221": {
@@ -2220,11 +2220,11 @@
     "115.21.97.160": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798765946,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798762289,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "115.22.223.14": {
       "port": 1762,
@@ -2570,10 +2570,10 @@
       "checked_at": 1798767698,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8571,
+      "openvpn_success_rate": 0.875,
       "connection_status": "verified"
     },
     "117.111.168.43": {
@@ -2682,7 +2682,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "118.221.0.158": {
       "port": 995,
@@ -2733,8 +2733,8 @@
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2253,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9583,
       "connection_status": "verified"
@@ -3034,7 +3034,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "retry",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 1,
@@ -3058,8 +3058,8 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2002,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
       "connection_status": "verified"
@@ -3439,11 +3439,11 @@
     "119.192.210.134": {
       "port": 1403,
       "isp": "kr-vpngate",
-      "last_seen": 1798742518,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798722686,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "119.192.232.226": {
       "port": 1627,
@@ -3517,7 +3517,7 @@
       "checked_at": 1798773079,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2253,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
@@ -3609,10 +3609,10 @@
       "checked_at": 1798773079,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.7778,
+      "openvpn_success_rate": 0.7895,
       "connection_status": "verified"
     },
     "119.195.225.205": {
@@ -3649,7 +3649,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "119.195.62.38": {
       "port": 1832,
@@ -3865,16 +3865,16 @@
     "119.202.104.26": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798702895,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
-      "checked_at": 1798702895,
-      "published": false,
-      "state": "absent",
-      "openvpn_last_ok": 1798711905,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 2,
-      "openvpn_success_rate": 0.7619,
-      "connection_status": "openvpn_failed"
+      "checked_at": 1798778484,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.7727,
+      "connection_status": "verified"
     },
     "119.202.11.143": {
       "port": 995,
@@ -3962,10 +3962,10 @@
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.25,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.2,
+      "connection_status": "openvpn_failed"
     },
     "119.204.97.69": {
       "port": 995,
@@ -4234,7 +4234,7 @@
       "reputation": "unflagged",
       "checked_at": 1798773079,
       "published": false,
-      "state": "deprioritized",
+      "state": "absent",
       "openvpn_last_ok": 1798773079,
       "openvpn_last_ms": null,
       "openvpn_failures": 2,
@@ -4308,8 +4308,8 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2002,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2254,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -4389,7 +4389,7 @@
       "reputation": "proxy",
       "checked_at": 1798756880,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "121.130.211.67": {
       "port": 1265,
@@ -4490,8 +4490,8 @@
       "checked_at": 1798769483,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -4658,7 +4658,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "121.134.5.110": {
       "port": 1549,
@@ -4942,7 +4942,7 @@
       "checked_at": 1798769483,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2253,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
@@ -5312,7 +5312,7 @@
     "121.149.141.149": {
       "port": 1292,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798767698,
       "published": false,
@@ -5357,7 +5357,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "retry",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 3,
@@ -5389,7 +5389,7 @@
       "reputation": "unflagged",
       "checked_at": 1798771280,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": 1798755172,
       "openvpn_last_ms": null,
       "openvpn_failures": 3,
@@ -5458,7 +5458,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "121.152.86.47": {
       "port": 995,
@@ -5572,7 +5572,7 @@
       "checked_at": 1798769483,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
@@ -5686,10 +5686,10 @@
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2503,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8571,
+      "openvpn_success_rate": 0.8636,
       "connection_status": "verified"
     },
     "121.157.150.27": {
@@ -5709,7 +5709,7 @@
       "checked_at": 1798769483,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
@@ -6057,8 +6057,8 @@
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2254,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -6079,12 +6079,12 @@
       "reputation": "unflagged",
       "checked_at": 1798764078,
       "published": true,
-      "state": "ok",
+      "state": "retry",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2255,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 1.0,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.9,
+      "connection_status": "tcp_failed"
     },
     "121.163.185.202": {
       "port": 1265,
@@ -6103,8 +6103,8 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2255,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -6670,8 +6670,8 @@
       "checked_at": 1798767698,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2254,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2256,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -6683,7 +6683,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "121.177.176.8": {
       "port": 1599,
@@ -6820,16 +6820,16 @@
     "121.182.132.242": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798692098,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
-      "checked_at": 1798692098,
-      "published": false,
-      "state": "absent",
-      "openvpn_last_ok": 1798648934,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 6,
-      "openvpn_success_rate": 0.6667,
-      "connection_status": "tcp_failed"
+      "checked_at": 1798778484,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.7083,
+      "connection_status": "verified"
     },
     "121.182.147.204": {
       "port": 995,
@@ -7252,7 +7252,7 @@
       "reputation": "proxy",
       "checked_at": 1798767698,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "121.190.17.147": {
       "port": 1355,
@@ -7293,11 +7293,11 @@
     "121.50.237.93": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798625494,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798623697,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "121.65.140.124": {
       "port": 1521,
@@ -7371,10 +7371,10 @@
       "checked_at": 1798768594,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.9048,
+      "openvpn_success_rate": 0.9091,
       "connection_status": "verified"
     },
     "122.153.198.80": {
@@ -7729,7 +7729,7 @@
       "reputation": "proxy",
       "checked_at": 1798768594,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "124.5.88.88": {
       "port": 1762,
@@ -7752,7 +7752,7 @@
       "reputation": "proxy",
       "checked_at": 1798771280,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "124.51.253.126": {
       "port": 1419,
@@ -8202,7 +8202,7 @@
       "reputation": "proxy",
       "checked_at": 1798762289,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "125.136.136.60": {
       "port": 1821,
@@ -8270,7 +8270,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "125.138.108.116": {
       "port": 1720,
@@ -8320,7 +8320,7 @@
       "reputation": "proxy",
       "checked_at": 1798768594,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "125.139.240.180": {
       "port": 1248,
@@ -8510,7 +8510,7 @@
       "reputation": "unflagged",
       "checked_at": 1798768594,
       "published": false,
-      "state": "suspended",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 2,
@@ -8707,8 +8707,8 @@
       "checked_at": 1798769483,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2254,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -8934,7 +8934,7 @@
       "reputation": "proxy",
       "checked_at": 1798756880,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "14.36.92.11": {
       "port": 995,
@@ -9026,11 +9026,11 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798774911,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.7,
-      "connection_status": "openvpn_failed"
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.7143,
+      "connection_status": "verified"
     },
     "14.39.164.134": {
       "port": 995,
@@ -9212,7 +9212,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "retry",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 1,
@@ -9240,7 +9240,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "14.43.106.184": {
       "port": 1303,
@@ -9264,8 +9264,8 @@
       "checked_at": 1798769483,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.8333,
       "connection_status": "verified"
@@ -9444,7 +9444,7 @@
       "reputation": "proxy",
       "checked_at": 1798762289,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "14.48.46.8": {
       "port": 1532,
@@ -9468,8 +9468,8 @@
       "checked_at": 1798762289,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2005,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -9482,8 +9482,8 @@
       "checked_at": 1798767698,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2253,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -9505,8 +9505,8 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2001,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
       "connection_status": "verified"
@@ -9788,12 +9788,12 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": true,
-      "state": "ok",
+      "state": "retry",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.875,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.8333,
+      "connection_status": "tcp_failed"
     },
     "14.56.100.211": {
       "port": 1642,
@@ -9924,7 +9924,7 @@
       "reputation": "proxy",
       "checked_at": 1798762289,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "147.47.146.129": {
       "port": 995,
@@ -10052,7 +10052,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "169.211.223.189": {
       "port": 1613,
@@ -10103,10 +10103,10 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.3333,
+      "openvpn_success_rate": 0.5,
       "connection_status": "verified"
     },
     "169.214.153.52": {
@@ -10358,7 +10358,7 @@
       "reputation": "unflagged",
       "checked_at": 1798765946,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": 1798765946,
       "openvpn_last_ms": null,
       "openvpn_failures": 4,
@@ -10674,11 +10674,11 @@
       "isp": "kr-vpngate",
       "last_seen": 1798768594,
       "reputation": "unflagged",
-      "checked_at": 1798756880,
+      "checked_at": 1798778484,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2003,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -10918,16 +10918,16 @@
     "175.200.186.38": {
       "port": 1292,
       "isp": "kr-vpngate",
-      "last_seen": 1798591286,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
-      "checked_at": 1798591286,
-      "published": false,
-      "state": "absent",
-      "openvpn_last_ok": 1798607488,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 2,
-      "openvpn_success_rate": 0.6667,
-      "connection_status": "tcp_failed"
+      "checked_at": 1798778484,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.7143,
+      "connection_status": "verified"
     },
     "175.200.253.213": {
       "port": 995,
@@ -10936,7 +10936,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "ok",
+      "state": "absent",
       "openvpn_last_ok": 1798753301,
       "openvpn_last_ms": null,
       "openvpn_failures": 3,
@@ -11097,7 +11097,7 @@
     "175.202.9.253": {
       "port": 1289,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
@@ -11197,11 +11197,11 @@
     "175.205.205.169": {
       "port": 1811,
       "isp": "kr-vpngate",
-      "last_seen": 1798717358,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798711905,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "175.205.21.110": {
       "port": 995,
@@ -11328,7 +11328,7 @@
       "reputation": "unflagged",
       "checked_at": 1798768594,
       "published": false,
-      "state": "ok",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 4,
@@ -11596,10 +11596,10 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.9412,
+      "openvpn_success_rate": 0.9444,
       "connection_status": "verified"
     },
     "175.215.86.26": {
@@ -11837,8 +11837,8 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2752,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
       "connection_status": "verified"
@@ -12040,7 +12040,7 @@
     "182.218.30.43": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
@@ -12126,7 +12126,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "182.224.219.195": {
       "port": 1364,
@@ -12398,7 +12398,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "183.104.248.148": {
       "port": 1586,
@@ -12485,7 +12485,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "183.107.0.122": {
       "port": 1277,
@@ -12522,10 +12522,10 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2251,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.7083,
+      "openvpn_success_rate": 0.75,
       "connection_status": "verified"
     },
     "183.108.244.146": {
@@ -12809,7 +12809,7 @@
       "checked_at": 1798764078,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.8333,
@@ -12831,12 +12831,12 @@
       "reputation": "unflagged",
       "checked_at": 1798767698,
       "published": true,
-      "state": "ok",
+      "state": "retry",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2002,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 1.0,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.875,
+      "connection_status": "tcp_failed"
     },
     "183.99.79.235": {
       "port": 995,
@@ -12846,8 +12846,8 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2255,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -12927,7 +12927,7 @@
       "reputation": "proxy",
       "checked_at": 1798764078,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "203.243.10.24": {
       "port": 1847,
@@ -12964,11 +12964,11 @@
     "203.251.179.170": {
       "port": 1875,
       "isp": "kr-vpngate",
-      "last_seen": 1798733565,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798729888,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "203.251.182.70": {
       "port": 995,
@@ -13069,7 +13069,7 @@
     "210.104.209.157": {
       "port": 1230,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
@@ -13105,13 +13105,13 @@
     "210.105.176.238": {
       "port": 1709,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2253,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -13310,13 +13310,13 @@
     "210.178.90.4": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.8333,
       "connection_status": "verified"
@@ -13530,7 +13530,7 @@
       "checked_at": 1798758717,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.6667,
@@ -13626,11 +13626,11 @@
     "210.97.103.109": {
       "port": 1800,
       "isp": "kr-vpngate",
-      "last_seen": 1798758717,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798758717,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "210.99.145.142": {
       "port": 1287,
@@ -14262,7 +14262,7 @@
       "reputation": "unflagged",
       "checked_at": 1798764078,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": 1798697640,
       "openvpn_last_ms": null,
       "openvpn_failures": 4,
@@ -14406,10 +14406,10 @@
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2002,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 1.0,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.9583,
+      "connection_status": "openvpn_failed"
     },
     "211.197.70.76": {
       "port": 995,
@@ -14455,11 +14455,11 @@
     "211.198.22.9": {
       "port": 1984,
       "isp": "kr-vpngate",
-      "last_seen": 1798702895,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798702895,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "211.198.56.62": {
       "port": 995,
@@ -14537,8 +14537,8 @@
       "checked_at": 1798773079,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 3503,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 6006,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -14708,12 +14708,12 @@
       "reputation": "unflagged",
       "checked_at": 1798764078,
       "published": true,
-      "state": "ok",
+      "state": "retry",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.3333,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.25,
+      "connection_status": "tcp_failed"
     },
     "211.218.208.143": {
       "port": 995,
@@ -14909,10 +14909,10 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 4253,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.6667,
+      "openvpn_success_rate": 0.7143,
       "connection_status": "verified"
     },
     "211.224.150.63": {
@@ -14990,7 +14990,7 @@
       "reputation": "proxy",
       "checked_at": 1798756880,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "211.227.116.225": {
       "port": 995,
@@ -15143,13 +15143,13 @@
       "isp": "kr-vpngate",
       "last_seen": 1798776692,
       "reputation": "unflagged",
-      "checked_at": 1798756880,
+      "checked_at": 1798778484,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2001,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8125,
+      "openvpn_success_rate": 0.8235,
       "connection_status": "verified"
     },
     "211.229.65.166": {
@@ -15201,8 +15201,8 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2004,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -15296,7 +15296,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "211.248.106.139": {
       "port": 1375,
@@ -15442,8 +15442,8 @@
       "checked_at": 1798773079,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2251,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.6667,
       "connection_status": "verified"
@@ -15460,11 +15460,11 @@
     "211.251.32.83": {
       "port": 1782,
       "isp": "kr-vpngate",
-      "last_seen": 1798423847,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798423847,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "211.252.25.120": {
       "port": 995,
@@ -15560,7 +15560,7 @@
     "211.37.80.185": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
@@ -16198,7 +16198,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "ok",
+      "state": "absent",
       "openvpn_last_ok": 1798704687,
       "openvpn_last_ms": null,
       "openvpn_failures": 4,
@@ -16427,7 +16427,7 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.625,
@@ -16952,11 +16952,11 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798774911,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.8125,
-      "connection_status": "openvpn_failed"
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.8235,
+      "connection_status": "verified"
     },
     "220.119.86.134": {
       "port": 995,
@@ -17239,7 +17239,7 @@
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
@@ -17567,7 +17567,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "220.70.7.251": {
       "port": 1259,
@@ -17612,7 +17612,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 1,
@@ -17645,8 +17645,8 @@
       "checked_at": 1798773079,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2504,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2503,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -17768,7 +17768,7 @@
     "220.77.208.68": {
       "port": 1338,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798769483,
       "published": false,
@@ -18118,10 +18118,10 @@
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2752,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 1.0,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.5,
+      "connection_status": "openvpn_failed"
     },
     "220.87.114.53": {
       "port": 1658,
@@ -18267,7 +18267,7 @@
       "reputation": "unflagged",
       "checked_at": 1798767698,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 2,
@@ -18289,12 +18289,12 @@
       "last_seen": 1798774911,
       "reputation": "unflagged",
       "checked_at": 1798769483,
-      "published": true,
+      "published": false,
       "state": "ok",
       "openvpn_last_ok": 1798774911,
       "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.7778,
+      "openvpn_failures": 2,
+      "openvpn_success_rate": 0.7368,
       "connection_status": "openvpn_failed"
     },
     "220.92.41.242": {
@@ -18350,7 +18350,7 @@
       "reputation": "proxy",
       "checked_at": 1798769483,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "220.93.68.27": {
       "port": 995,
@@ -18540,7 +18540,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "221.144.252.201": {
       "port": 995,
@@ -18663,13 +18663,13 @@
     "221.146.186.113": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2253,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -18919,16 +18919,16 @@
     "221.151.53.103": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798774911,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.75,
-      "connection_status": "openvpn_failed"
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.7619,
+      "connection_status": "verified"
     },
     "221.153.108.30": {
       "port": 995,
@@ -19001,7 +19001,7 @@
       "reputation": "proxy",
       "checked_at": 1798767698,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "221.154.186.32": {
       "port": 1807,
@@ -19110,7 +19110,7 @@
     "221.158.213.241": {
       "port": 1833,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
@@ -19397,10 +19397,10 @@
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.4783,
+      "openvpn_success_rate": 0.5,
       "connection_status": "verified"
     },
     "221.164.17.209": {
@@ -19612,7 +19612,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "retry",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 1,
@@ -19861,13 +19861,13 @@
       "isp": "kr-vpngate",
       "last_seen": 1798773079,
       "reputation": "unflagged",
-      "checked_at": 1798756880,
+      "checked_at": 1798778484,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.75,
+      "openvpn_success_rate": 0.8,
       "connection_status": "verified"
     },
     "222.104.57.71": {
@@ -19964,15 +19964,15 @@
     "222.108.14.67": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.3333,
+      "openvpn_success_rate": 0.5,
       "connection_status": "verified"
     },
     "222.108.20.92": {
@@ -20293,11 +20293,25 @@
       "reputation": "unflagged",
       "checked_at": 1798764078,
       "published": true,
-      "state": "ok",
+      "state": "retry",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2002,
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.875,
+      "connection_status": "tcp_failed"
+    },
+    "222.114.238.221": {
+      "port": 995,
+      "isp": "kr-vpngate",
+      "last_seen": 1798778484,
+      "reputation": "unflagged",
+      "checked_at": 1798778484,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.913,
+      "openvpn_success_rate": 1.0,
       "connection_status": "verified"
     },
     "222.114.55.155": {
@@ -20371,12 +20385,12 @@
       "reputation": "unflagged",
       "checked_at": 1798773079,
       "published": true,
-      "state": "ok",
+      "state": "retry",
       "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2251,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8333,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.7143,
+      "connection_status": "tcp_failed"
     },
     "222.116.83.147": {
       "port": 1446,
@@ -20544,7 +20558,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "222.118.47.253": {
       "port": 1215,
@@ -20612,7 +20626,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": 1798630895,
       "openvpn_last_ms": null,
       "openvpn_failures": 5,
@@ -21188,7 +21202,7 @@
       "reputation": "proxy",
       "checked_at": 1798767698,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "39.122.132.75": {
       "port": 1243,
@@ -21488,7 +21502,7 @@
     "49.166.176.121": {
       "port": 1410,
       "isp": "kr-vpngate",
-      "last_seen": 1798776692,
+      "last_seen": 1798778484,
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
@@ -21839,10 +21853,10 @@
       "checked_at": 1798758717,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8889,
+      "openvpn_success_rate": 0.9,
       "connection_status": "verified"
     },
     "58.229.217.57": {
@@ -21889,7 +21903,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "watch",
+      "state": "absent",
       "openvpn_last_ok": 1798697640,
       "openvpn_last_ms": null,
       "openvpn_failures": 3,
@@ -22026,7 +22040,7 @@
       "reputation": "unflagged",
       "checked_at": 1798776692,
       "published": false,
-      "state": "deprioritized",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 2,
@@ -22112,7 +22126,7 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "59.0.251.152": {
       "port": 995,
@@ -22558,11 +22572,16 @@
     "59.18.248.181": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798495868,
+      "last_seen": 1798778484,
       "reputation": "unflagged",
-      "checked_at": 1798495868,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "watch",
+      "openvpn_last_ok": null,
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.0,
+      "connection_status": "tcp_failed"
     },
     "59.187.216.72": {
       "port": 995,
@@ -22725,7 +22744,7 @@
       "reputation": "unflagged",
       "checked_at": 1798771280,
       "published": false,
-      "state": "ok",
+      "state": "absent",
       "openvpn_last_ok": 1798773079,
       "openvpn_last_ms": null,
       "openvpn_failures": 2,
@@ -23104,8 +23123,8 @@
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2254,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2253,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -23277,7 +23296,7 @@
       "checked_at": 1798765946,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
+      "openvpn_last_ok": 1798778484,
       "openvpn_last_ms": 2255,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
@@ -23679,16 +23698,16 @@
       "reputation": "proxy",
       "checked_at": 1798776692,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "61.73.152.142": {
       "port": 995,
       "isp": "kr-vpngate",
-      "last_seen": 1798729888,
+      "last_seen": 1798778484,
       "reputation": "proxy",
-      "checked_at": 1798720920,
+      "checked_at": 1798778484,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "61.73.24.214": {
       "port": 1389,
@@ -23775,8 +23794,8 @@
       "checked_at": 1798771280,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2254,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -23843,10 +23862,10 @@
       "checked_at": 1798758717,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798776692,
-      "openvpn_last_ms": 2002,
+      "openvpn_last_ok": 1798778484,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8333,
+      "openvpn_success_rate": 0.8571,
       "connection_status": "verified"
     },
     "61.77.182.135": {
@@ -23979,7 +23998,7 @@
       "reputation": "unflagged",
       "checked_at": 1798764078,
       "published": false,
-      "state": "ok",
+      "state": "absent",
       "openvpn_last_ok": 1798675909,
       "openvpn_last_ms": null,
       "openvpn_failures": 6,
