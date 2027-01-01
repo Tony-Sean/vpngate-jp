@@ -183,13 +183,13 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798040477,
-    "last_seen": 1798298276,
-    "last_test": 1798310480,
-    "last_ok": 1798306878,
-    "checks": 19,
-    "passes": 13,
-    "failures": 2,
-    "attempts": 3,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 20,
+    "passes": 14,
+    "failures": 0,
+    "attempts": 1,
     "recent_ms": [
       138,
       null,
@@ -209,12 +209,21 @@
       164,
       174,
       null,
-      null
+      null,
+      177
     ],
     "grade": "B",
-    "success_rate": 0.6842,
-    "last_ms": null,
-    "avg_ms": 154.2
+    "success_rate": 0.7,
+    "last_ms": 177,
+    "avg_ms": 155.9,
+    "openvpn_last_ms": 2753,
+    "openvpn_recent_ms": [
+      2753
+    ],
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 1.0,
+    "openvpn_avg_ms": 2753.0
   },
   "1.226.134.16:995": {
     "ip": "1.226.134.16",
@@ -498,15 +507,14 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1797961373,
-    "last_seen": 1798708296,
-    "last_test": 1798729888,
-    "last_ok": 1798729888,
-    "checks": 84,
-    "passes": 62,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 85,
+    "passes": 63,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      211,
       154,
       186,
       186,
@@ -529,15 +537,15 @@
       192,
       195,
       130,
-      124
+      124,
+      178
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 124,
-    "avg_ms": 166.2,
-    "openvpn_last_ms": 2252,
+    "last_ms": 178,
+    "avg_ms": 164.9,
+    "openvpn_last_ms": 3003,
     "openvpn_recent_ms": [
-      2501,
       2502,
       2502,
       2502,
@@ -560,12 +568,13 @@
       2502,
       2252,
       2252,
-      2252
+      2252,
+      3003
     ],
-    "openvpn_last_ok": 1798729888,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2418.7
+    "openvpn_avg_ms": 2439.6
   },
   "1.241.19.45:1266": {
     "ip": "1.241.19.45",
@@ -1850,30 +1859,32 @@
     "isp": "kr-vpngate",
     "first_seen": 1798796505,
     "last_seen": 1798819913,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 3,
-    "passes": 1,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 4,
+    "passes": 2,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
       null,
       null,
-      161
+      161,
+      177
     ],
     "grade": "new",
-    "success_rate": 0.3333,
-    "last_ms": 161,
-    "avg_ms": 161.0,
+    "success_rate": 0.5,
+    "last_ms": 177,
+    "avg_ms": 169.0,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       null,
       null,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.3333,
+    "openvpn_success_rate": 0.5,
     "openvpn_avg_ms": 2502.0
   },
   "112.160.178.197:995": {
@@ -1882,11 +1893,11 @@
     "isp": "kr-vpngate",
     "first_seen": 1798567151,
     "last_seen": 1798812701,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798818173,
-    "checks": 6,
+    "checks": 7,
     "passes": 4,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
       null,
@@ -1894,10 +1905,11 @@
       129,
       188,
       144,
+      null,
       null
     ],
     "grade": "B",
-    "success_rate": 0.6667,
+    "success_rate": 0.5714,
     "last_ms": null,
     "avg_ms": 155.5,
     "openvpn_last_ms": null,
@@ -1906,11 +1918,12 @@
       2253,
       2502,
       2251,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.8,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.6667,
     "openvpn_avg_ms": 2377.0
   },
   "112.160.2.37:1570": {
@@ -2043,20 +2056,47 @@
     "openvpn_success_rate": 0.0,
     "openvpn_avg_ms": null
   },
+  "112.161.100.157:995": {
+    "ip": "112.161.100.157",
+    "port": 995,
+    "isp": "kr-vpngate",
+    "first_seen": 1798821746,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": null,
+    "checks": 1,
+    "passes": 0,
+    "failures": 1,
+    "attempts": 3,
+    "recent_ms": [
+      null
+    ],
+    "grade": "new",
+    "success_rate": 0.0,
+    "last_ms": null,
+    "avg_ms": null,
+    "openvpn_last_ms": null,
+    "openvpn_recent_ms": [
+      null
+    ],
+    "openvpn_last_ok": null,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.0,
+    "openvpn_avg_ms": null
+  },
   "112.161.121.146:995": {
     "ip": "112.161.121.146",
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798022473,
     "last_seen": 1798809088,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 38,
-    "passes": 31,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 39,
+    "passes": 32,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      null,
       null,
       null,
       123,
@@ -2079,13 +2119,14 @@
       157,
       186,
       144,
-      164
+      164,
+      175
     ],
     "grade": "A",
-    "success_rate": 0.75,
-    "last_ms": 164,
-    "avg_ms": 166.7,
-    "openvpn_last_ms": 2502,
+    "success_rate": 0.7917,
+    "last_ms": 175,
+    "avg_ms": 167.1,
+    "openvpn_last_ms": 2252,
     "openvpn_recent_ms": [
       null,
       2502,
@@ -2094,12 +2135,13 @@
       2502,
       2503,
       2251,
-      2502
+      2502,
+      2252
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.875,
-    "openvpn_avg_ms": 2466.0
+    "openvpn_success_rate": 0.8889,
+    "openvpn_avg_ms": 2439.2
   },
   "112.161.143.115:995": {
     "ip": "112.161.143.115",
@@ -2891,10 +2933,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798801963,
     "last_seen": 1798805497,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 11,
-    "passes": 11,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 12,
+    "passes": 12,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -2908,13 +2950,14 @@
       136,
       190,
       145,
-      158
+      158,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 157.0,
-    "openvpn_last_ms": 1753,
+    "last_ms": 175,
+    "avg_ms": 158.5,
+    "openvpn_last_ms": 2506,
     "openvpn_recent_ms": [
       2252,
       2004,
@@ -2926,12 +2969,13 @@
       2254,
       2504,
       2255,
-      1753
+      1753,
+      2506
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2276.5
+    "openvpn_avg_ms": 2295.6
   },
   "112.170.121.212:1269": {
     "ip": "112.170.121.212",
@@ -5229,14 +5273,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798108944,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 104,
+    "checks": 105,
     "passes": 95,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
-      193,
       162,
       147,
       179,
@@ -5259,15 +5302,15 @@
       1196,
       191,
       150,
-      161
+      161,
+      null
     ],
     "grade": "S",
-    "success_rate": 1.0,
-    "last_ms": 161,
-    "avg_ms": 206.6,
+    "success_rate": 0.9583,
+    "last_ms": null,
+    "avg_ms": 207.2,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
-      2502,
       2252,
       2251,
       2502,
@@ -5290,12 +5333,13 @@
       2253,
       2753,
       2251,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.9583,
-    "openvpn_avg_ms": 2426.0
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.9167,
+    "openvpn_avg_ms": 2422.6
   },
   "118.32.106.227:1559": {
     "ip": "118.32.106.227",
@@ -5487,26 +5531,6 @@
     "last_ms": null,
     "avg_ms": 175.0
   },
-  "118.33.48.150:995": {
-    "ip": "118.33.48.150",
-    "port": 995,
-    "isp": "kr-vpngate",
-    "first_seen": 1798216803,
-    "last_seen": 1798216803,
-    "last_test": 1798216803,
-    "last_ok": null,
-    "checks": 1,
-    "passes": 0,
-    "failures": 1,
-    "attempts": 3,
-    "recent_ms": [
-      null
-    ],
-    "grade": "new",
-    "success_rate": 0.0,
-    "last_ms": null,
-    "avg_ms": null
-  },
   "118.33.66.24:1875": {
     "ip": "118.33.66.24",
     "port": 1875,
@@ -5628,14 +5652,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798110711,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 47,
-    "passes": 43,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 48,
+    "passes": 44,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      null,
       166,
       131,
       126,
@@ -5658,13 +5681,14 @@
       null,
       187,
       145,
-      161
+      161,
+      174
     ],
-    "grade": "A",
-    "success_rate": 0.875,
-    "last_ms": 161,
-    "avg_ms": 162.5,
-    "openvpn_last_ms": 2501,
+    "grade": "S",
+    "success_rate": 0.9167,
+    "last_ms": 174,
+    "avg_ms": 163.0,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2503,
       2002,
@@ -5675,12 +5699,13 @@
       null,
       2501,
       2252,
-      2501
+      2501,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.6,
-    "openvpn_avg_ms": 2377.0
+    "openvpn_success_rate": 0.6364,
+    "openvpn_avg_ms": 2395.0
   },
   "118.34.223.128:995": {
     "ip": "118.34.223.128",
@@ -6622,14 +6647,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798485092,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 46,
-    "passes": 46,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 47,
+    "passes": 47,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      132,
       183,
       132,
       159,
@@ -6652,15 +6676,15 @@
       136,
       190,
       144,
-      162
+      162,
+      183
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 162,
-    "avg_ms": 155.6,
-    "openvpn_last_ms": 2501,
+    "last_ms": 183,
+    "avg_ms": 157.7,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      2255,
       2503,
       2254,
       2506,
@@ -6683,12 +6707,13 @@
       2252,
       2502,
       2253,
-      2501
+      2501,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.9167,
-    "openvpn_avg_ms": 2355.3
+    "openvpn_avg_ms": 2366.5
   },
   "118.45.163.125:995": {
     "ip": "118.45.163.125",
@@ -6992,14 +7017,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797946907,
     "last_seen": 1798809088,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 115,
-    "passes": 104,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 116,
+    "passes": 105,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      null,
       190,
       191,
       126,
@@ -7022,13 +7046,14 @@
       132,
       195,
       145,
-      161
+      161,
+      177
     ],
     "grade": "S",
-    "success_rate": 0.9583,
-    "last_ms": 161,
-    "avg_ms": 161.4,
-    "openvpn_last_ms": 2251,
+    "success_rate": 1.0,
+    "last_ms": 177,
+    "avg_ms": 162.1,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2501,
       2502,
@@ -7052,12 +7077,13 @@
       2253,
       2502,
       2252,
-      2251
+      2251,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2404.4
+    "openvpn_avg_ms": 2408.5
   },
   "119.193.53.114:995": {
     "ip": "119.193.53.114",
@@ -7174,10 +7200,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798807404,
     "last_seen": 1798807404,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 8,
-    "passes": 8,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 9,
+    "passes": 9,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -7188,12 +7214,13 @@
       153,
       187,
       144,
-      158
+      158,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 167.2,
+    "last_ms": 174,
+    "avg_ms": 168.0,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2502,
@@ -7203,12 +7230,13 @@
       2252,
       2502,
       2502,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2470.9
+    "openvpn_avg_ms": 2474.3
   },
   "119.194.88.152:995": {
     "ip": "119.194.88.152",
@@ -7216,14 +7244,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798413044,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 84,
-    "passes": 83,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 85,
+    "passes": 84,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      134,
       173,
       184,
       183,
@@ -7246,15 +7273,15 @@
       131,
       187,
       146,
-      158
+      158,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 158.2,
-    "openvpn_last_ms": 2503,
+    "last_ms": 174,
+    "avg_ms": 159.9,
+    "openvpn_last_ms": 2508,
     "openvpn_recent_ms": [
-      2252,
       2502,
       2752,
       2753,
@@ -7277,12 +7304,13 @@
       2254,
       2753,
       2253,
-      2503
+      2503,
+      2508
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2429.5
+    "openvpn_avg_ms": 2440.2
   },
   "119.195.167.38:995": {
     "ip": "119.195.167.38",
@@ -7873,14 +7901,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798555284,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 27,
-    "passes": 23,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 28,
+    "passes": 24,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      204,
       134,
       135,
       146,
@@ -7903,13 +7930,14 @@
       125,
       187,
       144,
-      158
+      158,
+      175
     ],
     "grade": "A",
     "success_rate": 0.8333,
-    "last_ms": 158,
-    "avg_ms": 153.3,
-    "openvpn_last_ms": null,
+    "last_ms": 175,
+    "avg_ms": 151.9,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2501,
       2252,
@@ -7926,12 +7954,13 @@
       2253,
       2501,
       2253,
-      null
+      null,
+      2503
     ],
-    "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.8125,
-    "openvpn_avg_ms": 2329.1
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 0.8235,
+    "openvpn_avg_ms": 2341.5
   },
   "119.199.98.59:995": {
     "ip": "119.199.98.59",
@@ -7939,14 +7968,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798186471,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 26,
-    "passes": 21,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 27,
+    "passes": 22,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      155,
       126,
       157,
       142,
@@ -7969,23 +7997,25 @@
       null,
       null,
       144,
-      163
+      163,
+      175
     ],
     "grade": "A",
     "success_rate": 0.7917,
-    "last_ms": 163,
-    "avg_ms": 157.7,
-    "openvpn_last_ms": 2252,
+    "last_ms": 175,
+    "avg_ms": 158.7,
+    "openvpn_last_ms": 2504,
     "openvpn_recent_ms": [
       null,
       null,
       2502,
-      2252
+      2252,
+      2504
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.5,
-    "openvpn_avg_ms": 2377.0
+    "openvpn_success_rate": 0.6,
+    "openvpn_avg_ms": 2419.3
   },
   "119.200.8.118:1934": {
     "ip": "119.200.8.118",
@@ -7993,12 +8023,12 @@
     "isp": "kr-vpngate",
     "first_seen": 1798796505,
     "last_seen": 1798803687,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 15,
+    "checks": 16,
     "passes": 15,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       168,
       159,
@@ -8014,13 +8044,14 @@
       132,
       190,
       147,
-      158
+      158,
+      null
     ],
     "grade": "S",
-    "success_rate": 1.0,
-    "last_ms": 158,
+    "success_rate": 0.9375,
+    "last_ms": null,
     "avg_ms": 156.1,
-    "openvpn_last_ms": 2504,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2252,
       2252,
@@ -8036,11 +8067,12 @@
       2254,
       2754,
       2264,
-      2504
+      2504,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 1.0,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.9375,
     "openvpn_avg_ms": 2353.7
   },
   "119.202.104.26:995": {
@@ -8197,11 +8229,11 @@
     "isp": "kr-vpngate",
     "first_seen": 1798801963,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798818173,
-    "checks": 11,
+    "checks": 12,
     "passes": 10,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
       148,
@@ -8214,10 +8246,11 @@
       145,
       188,
       145,
+      null,
       null
     ],
-    "grade": "S",
-    "success_rate": 0.9091,
+    "grade": "A",
+    "success_rate": 0.8333,
     "last_ms": null,
     "avg_ms": 157.0,
     "openvpn_last_ms": null,
@@ -8232,11 +8265,12 @@
       2254,
       2751,
       2256,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.9091,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.8333,
     "openvpn_avg_ms": 2453.0
   },
   "119.203.236.52:1600": {
@@ -8599,6 +8633,34 @@
     "openvpn_success_rate": 0.8235,
     "openvpn_avg_ms": 2449.6
   },
+  "119.207.218.140:995": {
+    "ip": "119.207.218.140",
+    "port": 995,
+    "isp": "kr-vpngate",
+    "first_seen": 1798821746,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 1,
+    "passes": 1,
+    "failures": 0,
+    "attempts": 1,
+    "recent_ms": [
+      176
+    ],
+    "grade": "new",
+    "success_rate": 1.0,
+    "last_ms": 176,
+    "avg_ms": 176.0,
+    "openvpn_last_ms": 2502,
+    "openvpn_recent_ms": [
+      2502
+    ],
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 1.0,
+    "openvpn_avg_ms": 2502.0
+  },
   "119.207.46.11:1374": {
     "ip": "119.207.46.11",
     "port": 1374,
@@ -8851,14 +8913,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797973877,
     "last_seen": 1798814538,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 164,
-    "passes": 152,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 165,
+    "passes": 153,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      184,
       null,
       136,
       133,
@@ -8881,13 +8942,14 @@
       131,
       192,
       149,
-      163
+      163,
+      179
     ],
     "grade": "A",
     "success_rate": 0.8333,
-    "last_ms": 163,
-    "avg_ms": 155.5,
-    "openvpn_last_ms": 2251,
+    "last_ms": 179,
+    "avg_ms": 155.2,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       null,
       2502,
@@ -8911,12 +8973,13 @@
       2252,
       2502,
       2501,
-      2251
+      2251,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.7826,
-    "openvpn_avg_ms": 2404.7
+    "openvpn_success_rate": 0.7917,
+    "openvpn_avg_ms": 2409.9
   },
   "121.124.66.254:995": {
     "ip": "121.124.66.254",
@@ -9324,14 +9387,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797995517,
     "last_seen": 1798819913,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 101,
+    "checks": 102,
     "passes": 84,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
-      null,
       null,
       157,
       151,
@@ -9354,15 +9416,15 @@
       157,
       137,
       190,
-      166
+      166,
+      null
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 166,
+    "last_ms": null,
     "avg_ms": 157.1,
-    "openvpn_last_ms": 2251,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
-      null,
       null,
       2502,
       2252,
@@ -9385,10 +9447,11 @@
       2502,
       null,
       null,
-      2251
+      2251,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
+    "openvpn_failures": 1,
     "openvpn_success_rate": 0.8333,
     "openvpn_avg_ms": 2401.9
   },
@@ -9622,10 +9685,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798769483,
     "last_seen": 1798810905,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 14,
-    "passes": 12,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 15,
+    "passes": 13,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -9642,13 +9705,14 @@
       156,
       190,
       144,
-      163
+      163,
+      174
     ],
     "grade": "A",
-    "success_rate": 0.8571,
-    "last_ms": 163,
-    "avg_ms": 158.6,
-    "openvpn_last_ms": 2501,
+    "success_rate": 0.8667,
+    "last_ms": 174,
+    "avg_ms": 159.8,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2252,
       2504,
@@ -9663,12 +9727,13 @@
       2251,
       2502,
       2251,
-      2501
+      2501,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.8571,
-    "openvpn_avg_ms": 2398.1
+    "openvpn_success_rate": 0.8667,
+    "openvpn_avg_ms": 2406.2
   },
   "121.131.249.167:995": {
     "ip": "121.131.249.167",
@@ -10140,13 +10205,13 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798555284,
-    "last_seen": 1798744294,
-    "last_test": 1798744294,
-    "last_ok": 1798567151,
-    "checks": 11,
-    "passes": 8,
-    "failures": 3,
-    "attempts": 3,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 12,
+    "passes": 9,
+    "failures": 0,
+    "attempts": 1,
     "recent_ms": [
       181,
       165,
@@ -10158,18 +10223,20 @@
       164,
       null,
       null,
-      null
+      null,
+      175
     ],
-    "grade": "B",
-    "success_rate": 0.7273,
-    "last_ms": null,
-    "avg_ms": 159.6,
+    "grade": "A",
+    "success_rate": 0.75,
+    "last_ms": 175,
+    "avg_ms": 161.3,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
+      null,
       null
     ],
     "openvpn_last_ok": null,
-    "openvpn_failures": 1,
+    "openvpn_failures": 2,
     "openvpn_success_rate": 0.0,
     "openvpn_avg_ms": null
   },
@@ -10359,22 +10426,23 @@
     "isp": "kr-vpngate",
     "first_seen": 1798645295,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 5,
+    "checks": 6,
     "passes": 3,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       130,
       null,
       null,
       144,
-      159
+      159,
+      null
     ],
     "grade": "B",
-    "success_rate": 0.6,
-    "last_ms": 159,
+    "success_rate": 0.5,
+    "last_ms": null,
     "avg_ms": 144.3,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
@@ -10382,11 +10450,12 @@
       null,
       null,
       2252,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.4,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.3333,
     "openvpn_avg_ms": 2127.0
   },
   "121.137.191.5:1526": {
@@ -10757,14 +10826,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798134332,
     "last_seen": 1798807404,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 62,
-    "passes": 46,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 63,
+    "passes": 47,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      158,
       null,
       null,
       null,
@@ -10787,13 +10855,14 @@
       136,
       190,
       143,
-      156
+      156,
+      174
     ],
     "grade": "B",
     "success_rate": 0.5417,
-    "last_ms": 156,
-    "avg_ms": 162.5,
-    "openvpn_last_ms": 2501,
+    "last_ms": 174,
+    "avg_ms": 163.8,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2503,
       2252,
@@ -10810,12 +10879,13 @@
       2252,
       2501,
       2502,
-      2501
+      2501,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.75,
-    "openvpn_avg_ms": 2439.7
+    "openvpn_success_rate": 0.7647,
+    "openvpn_avg_ms": 2444.5
   },
   "121.143.166.172:995": {
     "ip": "121.143.166.172",
@@ -11046,6 +11116,34 @@
     "success_rate": 0.9167,
     "last_ms": null,
     "avg_ms": 159.5
+  },
+  "121.144.221.130:995": {
+    "ip": "121.144.221.130",
+    "port": 995,
+    "isp": "kr-vpngate",
+    "first_seen": 1798821746,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 1,
+    "passes": 1,
+    "failures": 0,
+    "attempts": 1,
+    "recent_ms": [
+      181
+    ],
+    "grade": "new",
+    "success_rate": 1.0,
+    "last_ms": 181,
+    "avg_ms": 181.0,
+    "openvpn_last_ms": 2503,
+    "openvpn_recent_ms": [
+      2503
+    ],
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 1.0,
+    "openvpn_avg_ms": 2503.0
   },
   "121.144.236.193:995": {
     "ip": "121.144.236.193",
@@ -12353,14 +12451,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798495868,
     "last_seen": 1798810905,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 103,
-    "passes": 103,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 104,
+    "passes": 104,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      125,
       139,
       145,
       131,
@@ -12383,15 +12480,15 @@
       139,
       194,
       143,
-      162
+      162,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 162,
-    "avg_ms": 153.1,
-    "openvpn_last_ms": 2502,
+    "last_ms": 175,
+    "avg_ms": 155.2,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
-      2507,
       2501,
       3003,
       null,
@@ -12414,12 +12511,13 @@
       2503,
       3001,
       2503,
-      2502
+      2502,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 0.9167,
-    "openvpn_avg_ms": 2593.2
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.875,
+    "openvpn_avg_ms": 2597.3
   },
   "121.155.187.242:1881": {
     "ip": "121.155.187.242",
@@ -13004,6 +13102,34 @@
     "success_rate": 0.6,
     "last_ms": null,
     "avg_ms": 153.7
+  },
+  "121.157.96.239:995": {
+    "ip": "121.157.96.239",
+    "port": 995,
+    "isp": "kr-vpngate",
+    "first_seen": 1798821746,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 1,
+    "passes": 1,
+    "failures": 0,
+    "attempts": 1,
+    "recent_ms": [
+      175
+    ],
+    "grade": "new",
+    "success_rate": 1.0,
+    "last_ms": 175,
+    "avg_ms": 175.0,
+    "openvpn_last_ms": 2503,
+    "openvpn_recent_ms": [
+      2503
+    ],
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 1.0,
+    "openvpn_avg_ms": 2503.0
   },
   "121.159.120.2:1591": {
     "ip": "121.159.120.2",
@@ -13868,10 +13994,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798776692,
     "last_seen": 1798819913,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 7,
-    "passes": 5,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 8,
+    "passes": 6,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -13881,13 +14007,14 @@
       null,
       null,
       142,
-      159
+      159,
+      175
     ],
-    "grade": "B",
-    "success_rate": 0.7143,
-    "last_ms": 159,
-    "avg_ms": 146.2,
-    "openvpn_last_ms": 2251,
+    "grade": "A",
+    "success_rate": 0.75,
+    "last_ms": 175,
+    "avg_ms": 151.0,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2252,
       2255,
@@ -13895,12 +14022,13 @@
       null,
       null,
       2501,
-      2251
+      2251,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.7143,
-    "openvpn_avg_ms": 2403.4
+    "openvpn_success_rate": 0.75,
+    "openvpn_avg_ms": 2420.0
   },
   "121.164.227.141:995": {
     "ip": "121.164.227.141",
@@ -13979,28 +14107,30 @@
     "isp": "kr-vpngate",
     "first_seen": 1798818173,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 2,
+    "checks": 3,
     "passes": 2,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       144,
-      158
+      158,
+      null
     ],
     "grade": "new",
-    "success_rate": 1.0,
-    "last_ms": 158,
+    "success_rate": 0.6667,
+    "last_ms": null,
     "avg_ms": 151.0,
-    "openvpn_last_ms": 2254,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2251,
-      2254
+      2254,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 1.0,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.6667,
     "openvpn_avg_ms": 2252.5
   },
   "121.166.129.222:995": {
@@ -15608,15 +15738,14 @@
     "port": 1773,
     "isp": "kr-vpngate",
     "first_seen": 1798060262,
-    "last_seen": 1798782101,
-    "last_test": 1798803687,
-    "last_ok": 1798803687,
-    "checks": 87,
-    "passes": 82,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 88,
+    "passes": 83,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      176,
       183,
       159,
       132,
@@ -15639,15 +15768,15 @@
       141,
       126,
       155,
-      135
+      135,
+      183
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 135,
-    "avg_ms": 157.3,
-    "openvpn_last_ms": 2252,
+    "last_ms": 183,
+    "avg_ms": 157.6,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
-      2503,
       2502,
       2501,
       2002,
@@ -15670,9 +15799,10 @@
       2256,
       2251,
       2503,
-      2252
+      2252,
+      2503
     ],
-    "openvpn_last_ok": 1798803687,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
     "openvpn_avg_ms": 2389.0
@@ -16409,14 +16539,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798454475,
     "last_seen": 1798803687,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 63,
-    "passes": 62,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 64,
+    "passes": 63,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      132,
       183,
       158,
       162,
@@ -16439,15 +16568,15 @@
       132,
       189,
       144,
-      166
+      166,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 166,
-    "avg_ms": 160.5,
-    "openvpn_last_ms": 2252,
+    "last_ms": 175,
+    "avg_ms": 162.3,
+    "openvpn_last_ms": 2505,
     "openvpn_recent_ms": [
-      2252,
       2502,
       2504,
       2505,
@@ -16470,12 +16599,13 @@
       2251,
       2503,
       2251,
-      2252
+      2252,
+      2505
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2430.4
+    "openvpn_avg_ms": 2440.9
   },
   "121.184.221.76:995": {
     "ip": "121.184.221.76",
@@ -17089,15 +17219,14 @@
     "port": 1355,
     "isp": "kr-vpngate",
     "first_seen": 1798137962,
-    "last_seen": 1798623697,
-    "last_test": 1798632698,
-    "last_ok": 1798632698,
-    "checks": 60,
-    "passes": 56,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 61,
+    "passes": 57,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      132,
       138,
       192,
       162,
@@ -17120,13 +17249,14 @@
       206,
       147,
       136,
-      178
+      178,
+      185
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 178,
-    "avg_ms": 164.2,
-    "openvpn_last_ms": 2502,
+    "last_ms": 185,
+    "avg_ms": 166.6,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2752,
       2502,
@@ -17140,12 +17270,13 @@
       2753,
       2253,
       2252,
-      2502
+      2502,
+      2503
     ],
-    "openvpn_last_ok": 1798632698,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2425.5
+    "openvpn_avg_ms": 2431.0
   },
   "121.190.23.241:1574": {
     "ip": "121.190.23.241",
@@ -17821,14 +17952,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797950465,
     "last_seen": 1798809088,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 30,
-    "passes": 26,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 31,
+    "passes": 27,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      null,
       null,
       164,
       168,
@@ -17851,13 +17981,14 @@
       173,
       200,
       151,
-      166
+      166,
+      181
     ],
     "grade": "A",
-    "success_rate": 0.8333,
-    "last_ms": 166,
-    "avg_ms": 168.7,
-    "openvpn_last_ms": 2252,
+    "success_rate": 0.875,
+    "last_ms": 181,
+    "avg_ms": 169.3,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2502,
       2502,
@@ -17865,12 +17996,13 @@
       2252,
       2753,
       2502,
-      2252
+      2252,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2466.4
+    "openvpn_avg_ms": 2470.9
   },
   "123.199.34.198:995": {
     "ip": "123.199.34.198",
@@ -17936,15 +18068,14 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798254670,
-    "last_seen": 1798818173,
-    "last_test": 1798818173,
-    "last_ok": 1798818173,
-    "checks": 101,
-    "passes": 99,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 102,
+    "passes": 100,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      133,
       null,
       183,
       196,
@@ -17967,12 +18098,13 @@
       null,
       161,
       163,
-      148
+      148,
+      181
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 148,
-    "avg_ms": 160.6,
+    "last_ms": 181,
+    "avg_ms": 162.8,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2001,
@@ -17982,11 +18114,12 @@
       null,
       null,
       null,
+      null,
       null
     ],
     "openvpn_last_ok": 1798668681,
-    "openvpn_failures": 5,
-    "openvpn_success_rate": 0.25,
+    "openvpn_failures": 6,
+    "openvpn_success_rate": 0.2222,
     "openvpn_avg_ms": 2126.0
   },
   "124.111.208.232:1980": {
@@ -18800,14 +18933,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797964906,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 201,
-    "passes": 199,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 202,
+    "passes": 200,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      141,
       146,
       132,
       162,
@@ -18830,15 +18962,15 @@
       137,
       199,
       145,
-      159
+      159,
+      176
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 159,
-    "avg_ms": 156.1,
-    "openvpn_last_ms": 2501,
+    "last_ms": 176,
+    "avg_ms": 157.5,
+    "openvpn_last_ms": 2752,
     "openvpn_recent_ms": [
-      2251,
       2252,
       null,
       2502,
@@ -18861,12 +18993,13 @@
       2252,
       2751,
       2252,
-      2501
+      2501,
+      2752
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.7917,
-    "openvpn_avg_ms": 2488.7
+    "openvpn_avg_ms": 2515.1
   },
   "125.133.97.62:995": {
     "ip": "125.133.97.62",
@@ -18992,37 +19125,6 @@
     "openvpn_success_rate": 0.0,
     "openvpn_avg_ms": null
   },
-  "125.135.3.88:995": {
-    "ip": "125.135.3.88",
-    "port": 995,
-    "isp": "kr-vpngate",
-    "first_seen": 1798145118,
-    "last_seen": 1798216803,
-    "last_test": 1798233493,
-    "last_ok": 1798229603,
-    "checks": 12,
-    "passes": 8,
-    "failures": 2,
-    "attempts": 3,
-    "recent_ms": [
-      null,
-      null,
-      166,
-      172,
-      127,
-      130,
-      148,
-      160,
-      132,
-      164,
-      null,
-      null
-    ],
-    "grade": "B",
-    "success_rate": 0.6667,
-    "last_ms": null,
-    "avg_ms": 149.9
-  },
   "125.136.136.60:1821": {
     "ip": "125.136.136.60",
     "port": 1821,
@@ -19128,11 +19230,11 @@
     "isp": "kr-vpngate",
     "first_seen": 1798801963,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798818173,
-    "checks": 11,
+    "checks": 12,
     "passes": 10,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
       157,
@@ -19145,10 +19247,11 @@
       127,
       187,
       142,
+      null,
       null
     ],
-    "grade": "S",
-    "success_rate": 0.9091,
+    "grade": "A",
+    "success_rate": 0.8333,
     "last_ms": null,
     "avg_ms": 156.9,
     "openvpn_last_ms": null,
@@ -19163,11 +19266,12 @@
       2503,
       2502,
       2503,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.9091,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.8333,
     "openvpn_avg_ms": 2452.2
   },
   "125.138.20.204:995": {
@@ -19200,14 +19304,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798175472,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798818173,
-    "checks": 60,
+    "checks": 61,
     "passes": 55,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
-      131,
       183,
       136,
       157,
@@ -19230,15 +19333,15 @@
       124,
       174,
       143,
+      null,
       null
     ],
     "grade": "S",
-    "success_rate": 0.9583,
+    "success_rate": 0.9167,
     "last_ms": null,
-    "avg_ms": 151.0,
+    "avg_ms": 151.9,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
-      2251,
       2752,
       2253,
       2253,
@@ -19261,12 +19364,13 @@
       2252,
       2501,
       2251,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.9583,
-    "openvpn_avg_ms": 2317.4
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.9167,
+    "openvpn_avg_ms": 2320.5
   },
   "125.139.180.3:995": {
     "ip": "125.139.180.3",
@@ -20313,14 +20417,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798060262,
     "last_seen": 1798812701,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 95,
-    "passes": 75,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 96,
+    "passes": 76,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      135,
       175,
       162,
       134,
@@ -20343,15 +20446,15 @@
       130,
       198,
       147,
-      161
+      161,
+      175
     ],
     "grade": "A",
     "success_rate": 0.75,
-    "last_ms": 161,
-    "avg_ms": 154.8,
+    "last_ms": 175,
+    "avg_ms": 157.0,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      2252,
       2501,
       2251,
       2251,
@@ -20374,12 +20477,13 @@
       2252,
       2503,
       2251,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.75,
-    "openvpn_avg_ms": 2321.3
+    "openvpn_avg_ms": 2335.2
   },
   "14.33.233.165:995": {
     "ip": "14.33.233.165",
@@ -20512,14 +20616,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798288856,
     "last_seen": 1798814538,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 42,
-    "passes": 37,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 43,
+    "passes": 38,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      173,
       158,
       123,
       124,
@@ -20542,13 +20645,14 @@
       168,
       187,
       144,
-      160
+      160,
+      176
     ],
     "grade": "A",
     "success_rate": 0.875,
-    "last_ms": 160,
-    "avg_ms": 154.9,
-    "openvpn_last_ms": 2253,
+    "last_ms": 176,
+    "avg_ms": 155.0,
+    "openvpn_last_ms": 2752,
     "openvpn_recent_ms": [
       2502,
       2252,
@@ -20567,12 +20671,13 @@
       2251,
       2502,
       2502,
-      2253
+      2253,
+      2752
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.8333,
-    "openvpn_avg_ms": 2385.4
+    "openvpn_success_rate": 0.8421,
+    "openvpn_avg_ms": 2408.3
   },
   "14.36.227.92:1264": {
     "ip": "14.36.227.92",
@@ -23370,10 +23475,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798747916,
     "last_seen": 1798809088,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 23,
-    "passes": 23,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 24,
+    "passes": 24,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -23399,13 +23504,14 @@
       192,
       188,
       144,
-      158
+      158,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 168.4,
-    "openvpn_last_ms": 2252,
+    "last_ms": 174,
+    "avg_ms": 168.6,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2252,
       2754,
@@ -23429,12 +23535,13 @@
       2503,
       2501,
       2252,
-      2252
+      2252,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2426.9
+    "openvpn_avg_ms": 2430.0
   },
   "147.47.24.59:995": {
     "ip": "147.47.24.59",
@@ -23557,11 +23664,11 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798670503,
-    "last_seen": 1798776692,
-    "last_test": 1798796844,
-    "last_ok": 1798796844,
-    "checks": 15,
-    "passes": 13,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 16,
+    "passes": 14,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -23579,13 +23686,14 @@
       173,
       152,
       165,
-      167
+      167,
+      174
     ],
     "grade": "A",
-    "success_rate": 0.8667,
-    "last_ms": 167,
-    "avg_ms": 156.7,
-    "openvpn_last_ms": 2251,
+    "success_rate": 0.875,
+    "last_ms": 174,
+    "avg_ms": 157.9,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       null,
       null,
@@ -23601,12 +23709,13 @@
       2502,
       2253,
       2504,
-      2251
+      2251,
+      2502
     ],
-    "openvpn_last_ok": 1798796844,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.8667,
-    "openvpn_avg_ms": 2367.5
+    "openvpn_success_rate": 0.875,
+    "openvpn_avg_ms": 2377.1
   },
   "169.214.153.52:995": {
     "ip": "169.214.153.52",
@@ -24085,12 +24194,12 @@
     "isp": "kr-vpngate",
     "first_seen": 1798641709,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 16,
+    "checks": 17,
     "passes": 14,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       157,
       157,
@@ -24107,13 +24216,14 @@
       142,
       193,
       143,
-      161
+      161,
+      null
     ],
     "grade": "A",
-    "success_rate": 0.875,
-    "last_ms": 161,
+    "success_rate": 0.8235,
+    "last_ms": null,
     "avg_ms": 159.2,
-    "openvpn_last_ms": 2501,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2503,
       2255,
@@ -24130,11 +24240,12 @@
       2251,
       2501,
       2502,
-      2501
+      2501,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 0.875,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.8235,
     "openvpn_avg_ms": 2377.1
   },
   "175.124.165.122:995": {
@@ -24277,41 +24388,6 @@
     "openvpn_failures": 4,
     "openvpn_success_rate": 0.0,
     "openvpn_avg_ms": null
-  },
-  "175.192.34.99:995": {
-    "ip": "175.192.34.99",
-    "port": 995,
-    "isp": "kr-vpngate",
-    "first_seen": 1798189429,
-    "last_seen": 1798215433,
-    "last_test": 1798216803,
-    "last_ok": 1798208124,
-    "checks": 16,
-    "passes": 12,
-    "failures": 4,
-    "attempts": 3,
-    "recent_ms": [
-      153,
-      135,
-      159,
-      148,
-      156,
-      124,
-      159,
-      159,
-      189,
-      144,
-      149,
-      126,
-      null,
-      null,
-      null,
-      null
-    ],
-    "grade": "A",
-    "success_rate": 0.75,
-    "last_ms": null,
-    "avg_ms": 150.1
   },
   "175.192.9.112:995": {
     "ip": "175.192.9.112",
@@ -24621,28 +24697,30 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798758717,
-    "last_seen": 1798758717,
-    "last_test": 1798758717,
-    "last_ok": null,
-    "checks": 1,
-    "passes": 0,
-    "failures": 1,
-    "attempts": 3,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 2,
+    "passes": 1,
+    "failures": 0,
+    "attempts": 1,
     "recent_ms": [
-      null
+      null,
+      175
     ],
     "grade": "new",
-    "success_rate": 0.0,
-    "last_ms": null,
-    "avg_ms": null,
-    "openvpn_last_ms": null,
+    "success_rate": 0.5,
+    "last_ms": 175,
+    "avg_ms": 175.0,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      null
+      null,
+      2502
     ],
-    "openvpn_last_ok": null,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.0,
-    "openvpn_avg_ms": null
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 0.5,
+    "openvpn_avg_ms": 2502.0
   },
   "175.195.109.39:995": {
     "ip": "175.195.109.39",
@@ -25622,10 +25700,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798789277,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 16,
-    "passes": 16,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 17,
+    "passes": 17,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -25644,13 +25722,14 @@
       182,
       168,
       144,
-      161
+      161,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 161,
-    "avg_ms": 157.1,
-    "openvpn_last_ms": 2504,
+    "last_ms": 174,
+    "avg_ms": 158.1,
+    "openvpn_last_ms": 2505,
     "openvpn_recent_ms": [
       2503,
       2752,
@@ -25667,12 +25746,13 @@
       2503,
       2252,
       2252,
-      2504
+      2504,
+      2505
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2377.8
+    "openvpn_avg_ms": 2385.2
   },
   "175.201.195.240:1697": {
     "ip": "175.201.195.240",
@@ -25734,14 +25814,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798081897,
     "last_seen": 1798805497,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798818173,
-    "checks": 130,
+    "checks": 131,
     "passes": 119,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
-      185,
       166,
       161,
       124,
@@ -25764,15 +25843,15 @@
       145,
       199,
       146,
+      null,
       null
     ],
     "grade": "A",
-    "success_rate": 0.875,
+    "success_rate": 0.8333,
     "last_ms": null,
-    "avg_ms": 162.7,
+    "avg_ms": 161.6,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
-      2752,
       2501,
       2503,
       2251,
@@ -25795,12 +25874,13 @@
       2253,
       2751,
       2252,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.875,
-    "openvpn_avg_ms": 2466.2
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.8333,
+    "openvpn_avg_ms": 2451.9
   },
   "175.202.24.85:1666": {
     "ip": "175.202.24.85",
@@ -26393,10 +26473,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798263643,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 14,
-    "passes": 14,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 15,
+    "passes": 15,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -26413,20 +26493,22 @@
       123,
       138,
       143,
-      158
+      158,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 152.1,
-    "openvpn_last_ms": 2505,
+    "last_ms": 175,
+    "avg_ms": 153.7,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2502,
-      2505
+      2505,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 1.0,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.6667,
     "openvpn_avg_ms": 2503.5
   },
   "175.209.135.226:1456": {
@@ -26563,15 +26645,14 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798522854,
-    "last_seen": 1798738906,
-    "last_test": 1798738906,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
     "last_ok": 1798713726,
-    "checks": 31,
+    "checks": 32,
     "passes": 27,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
-      134,
       184,
       134,
       187,
@@ -26594,12 +26675,13 @@
       192,
       158,
       190,
+      null,
       null
     ],
     "grade": "A",
-    "success_rate": 0.8333,
+    "success_rate": 0.7917,
     "last_ms": null,
-    "avg_ms": 164.9,
+    "avg_ms": 166.5,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       3252,
@@ -26619,11 +26701,12 @@
       2502,
       2503,
       2503,
+      null,
       null
     ],
     "openvpn_last_ok": 1798713726,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.7778,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.7368,
     "openvpn_avg_ms": 2591.6
   },
   "175.210.187.23:995": {
@@ -27452,14 +27535,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798697640,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 29,
+    "checks": 30,
     "passes": 29,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
-      175,
       189,
       182,
       191,
@@ -27482,15 +27564,15 @@
       141,
       193,
       143,
-      160
+      160,
+      null
     ],
     "grade": "S",
-    "success_rate": 1.0,
-    "last_ms": 160,
-    "avg_ms": 205.5,
-    "openvpn_last_ms": 2253,
+    "success_rate": 0.9583,
+    "last_ms": null,
+    "avg_ms": 206.9,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
-      2505,
       2505,
       2756,
       2253,
@@ -27513,12 +27595,13 @@
       2252,
       2502,
       2502,
-      2253
+      2253,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2408.8
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.9583,
+    "openvpn_avg_ms": 2404.7
   },
   "180.227.220.113:995": {
     "ip": "180.227.220.113",
@@ -27526,10 +27609,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798299662,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 5,
-    "passes": 3,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 6,
+    "passes": 4,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -27537,19 +27620,21 @@
       null,
       189,
       142,
-      166
+      166,
+      179
     ],
     "grade": "B",
-    "success_rate": 0.6,
-    "last_ms": 166,
-    "avg_ms": 165.7,
+    "success_rate": 0.6667,
+    "last_ms": 179,
+    "avg_ms": 169.0,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2752,
       2252,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
     "openvpn_avg_ms": 2502.0
@@ -27741,14 +27826,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798162911,
     "last_seen": 1798803687,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 48,
-    "passes": 41,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 49,
+    "passes": 42,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      128,
       128,
       129,
       184,
@@ -27771,13 +27855,14 @@
       147,
       195,
       148,
-      171
+      171,
+      179
     ],
     "grade": "A",
     "success_rate": 0.7917,
-    "last_ms": 171,
-    "avg_ms": 162.3,
-    "openvpn_last_ms": null,
+    "last_ms": 179,
+    "avg_ms": 164.9,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2252,
       null,
@@ -27788,12 +27873,13 @@
       2252,
       2503,
       2502,
-      null
+      null,
+      2502
     ],
-    "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.7,
-    "openvpn_avg_ms": 2430.7
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 0.7273,
+    "openvpn_avg_ms": 2439.6
   },
   "182.161.245.232:995": {
     "ip": "182.161.245.232",
@@ -28327,14 +28413,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798665079,
     "last_seen": 1798812701,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798818173,
-    "checks": 39,
+    "checks": 40,
     "passes": 38,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
-      157,
       162,
       124,
       174,
@@ -28357,15 +28442,15 @@
       134,
       199,
       142,
+      null,
       null
     ],
     "grade": "S",
-    "success_rate": 0.9583,
+    "success_rate": 0.9167,
     "last_ms": null,
-    "avg_ms": 158.1,
+    "avg_ms": 158.2,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
-      2501,
       2251,
       2002,
       2502,
@@ -28388,12 +28473,13 @@
       2252,
       2752,
       2252,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.9583,
-    "openvpn_avg_ms": 2338.8
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.9167,
+    "openvpn_avg_ms": 2331.5
   },
   "183.103.15.168:995": {
     "ip": "183.103.15.168",
@@ -28519,10 +28605,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798803687,
     "last_seen": 1798803687,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 10,
-    "passes": 10,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 11,
+    "passes": 11,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -28535,13 +28621,14 @@
       141,
       193,
       146,
-      163
+      163,
+      177
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 163,
-    "avg_ms": 158.3,
-    "openvpn_last_ms": 2502,
+    "last_ms": 177,
+    "avg_ms": 160.0,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2251,
       2506,
@@ -28552,12 +28639,13 @@
       2252,
       2502,
       2252,
-      2502
+      2502,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2427.8
+    "openvpn_avg_ms": 2434.6
   },
   "183.105.106.104:995": {
     "ip": "183.105.106.104",
@@ -28839,30 +28927,32 @@
     "isp": "kr-vpngate",
     "first_seen": 1798816313,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 3,
+    "checks": 4,
     "passes": 3,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       193,
       143,
-      158
+      158,
+      null
     ],
     "grade": "new",
-    "success_rate": 1.0,
-    "last_ms": 158,
+    "success_rate": 0.75,
+    "last_ms": null,
     "avg_ms": 164.7,
-    "openvpn_last_ms": 2502,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2501,
       2252,
-      2502
+      2502,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 1.0,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.75,
     "openvpn_avg_ms": 2418.3
   },
   "183.107.114.196:995": {
@@ -28923,14 +29013,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797957706,
     "last_seen": 1798819913,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 155,
-    "passes": 144,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 156,
+    "passes": 145,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      182,
       136,
       176,
       187,
@@ -28953,15 +29042,15 @@
       156,
       166,
       160,
-      167
+      167,
+      178
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 167,
-    "avg_ms": 165.3,
-    "openvpn_last_ms": 2252,
+    "last_ms": 178,
+    "avg_ms": 165.1,
+    "openvpn_last_ms": 2504,
     "openvpn_recent_ms": [
-      2502,
       2252,
       2502,
       2753,
@@ -28984,12 +29073,13 @@
       2252,
       2253,
       2251,
-      2252
+      2252,
+      2504
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.875,
-    "openvpn_avg_ms": 2383.1
+    "openvpn_avg_ms": 2383.2
   },
   "183.109.105.63:1742": {
     "ip": "183.109.105.63",
@@ -29071,14 +29161,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797952298,
     "last_seen": 1798810905,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 113,
-    "passes": 105,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 114,
+    "passes": 106,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      158,
       147,
       140,
       186,
@@ -29101,15 +29190,15 @@
       131,
       190,
       143,
-      158
+      158,
+      173
     ],
     "grade": "S",
     "success_rate": 0.9583,
-    "last_ms": 158,
-    "avg_ms": 155.2,
-    "openvpn_last_ms": 2503,
+    "last_ms": 173,
+    "avg_ms": 155.9,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      2503,
       2253,
       2252,
       2753,
@@ -29132,9 +29221,10 @@
       2252,
       2752,
       2252,
-      2503
+      2503,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.9167,
     "openvpn_avg_ms": 2423.1
@@ -29774,14 +29864,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798288856,
     "last_seen": 1798809088,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 46,
-    "passes": 44,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 47,
+    "passes": 45,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      137,
       191,
       null,
       null,
@@ -29804,13 +29893,14 @@
       136,
       200,
       151,
-      161
+      161,
+      176
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 161,
-    "avg_ms": 161.6,
-    "openvpn_last_ms": 2251,
+    "last_ms": 176,
+    "avg_ms": 163.4,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2252,
       2255,
@@ -29831,12 +29921,13 @@
       2252,
       2752,
       2251,
-      2251
+      2251,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2390.1
+    "openvpn_avg_ms": 2395.4
   },
   "203.128.164.150:1480": {
     "ip": "203.128.164.150",
@@ -29993,10 +30084,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798805497,
     "last_seen": 1798805497,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 9,
-    "passes": 9,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 10,
+    "passes": 10,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -30008,12 +30099,13 @@
       148,
       193,
       144,
-      158
+      158,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 162.0,
+    "last_ms": 175,
+    "avg_ms": 163.3,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2252,
@@ -30024,12 +30116,13 @@
       2252,
       2501,
       2252,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2418.9
+    "openvpn_avg_ms": 2427.2
   },
   "210.100.149.184:995": {
     "ip": "210.100.149.184",
@@ -30065,14 +30158,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798229603,
     "last_seen": 1798810905,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 31,
-    "passes": 21,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 32,
+    "passes": 22,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      175,
       185,
       136,
       135,
@@ -30095,13 +30187,14 @@
       136,
       197,
       143,
-      162
+      162,
+      174
     ],
     "grade": "A",
     "success_rate": 0.75,
-    "last_ms": 162,
+    "last_ms": 174,
     "avg_ms": 154.7,
-    "openvpn_last_ms": 2252,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2501,
       2503,
@@ -30114,12 +30207,13 @@
       2252,
       2751,
       2252,
-      2252
+      2252,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.8333,
-    "openvpn_avg_ms": 2426.6
+    "openvpn_success_rate": 0.8462,
+    "openvpn_avg_ms": 2433.5
   },
   "210.103.117.161:995": {
     "ip": "210.103.117.161",
@@ -30392,12 +30486,12 @@
     "isp": "kr-vpngate",
     "first_seen": 1798805497,
     "last_seen": 1798805497,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 9,
+    "checks": 10,
     "passes": 9,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       124,
       175,
@@ -30407,13 +30501,14 @@
       133,
       188,
       146,
-      159
+      159,
+      null
     ],
     "grade": "S",
-    "success_rate": 1.0,
-    "last_ms": 159,
+    "success_rate": 0.9,
+    "last_ms": null,
     "avg_ms": 160.3,
-    "openvpn_last_ms": 2502,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2002,
       2504,
@@ -30423,11 +30518,12 @@
       2003,
       2504,
       2252,
-      2502
+      2502,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 1.0,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.9,
     "openvpn_avg_ms": 2308.0
   },
   "210.113.239.144:995": {
@@ -31240,14 +31336,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798081897,
     "last_seen": 1798812701,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 257,
-    "passes": 257,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 258,
+    "passes": 258,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      188,
       178,
       162,
       135,
@@ -31270,15 +31365,15 @@
       159,
       189,
       166,
-      159
+      159,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 159,
-    "avg_ms": 212.0,
-    "openvpn_last_ms": null,
+    "last_ms": 174,
+    "avg_ms": 211.4,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
-      2251,
       null,
       2502,
       null,
@@ -31301,12 +31396,13 @@
       null,
       2751,
       2502,
-      null
+      null,
+      2503
     ],
-    "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
     "openvpn_success_rate": 0.75,
-    "openvpn_avg_ms": 2571.6
+    "openvpn_avg_ms": 2585.6
   },
   "210.91.177.160:995": {
     "ip": "210.91.177.160",
@@ -31753,10 +31849,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798805497,
     "last_seen": 1798812701,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 9,
-    "passes": 9,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 10,
+    "passes": 10,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -31768,13 +31864,14 @@
       126,
       193,
       142,
-      160
+      160,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 160,
-    "avg_ms": 158.3,
-    "openvpn_last_ms": 2501,
+    "last_ms": 174,
+    "avg_ms": 159.9,
+    "openvpn_last_ms": 3253,
     "openvpn_recent_ms": [
       2251,
       3006,
@@ -31784,12 +31881,13 @@
       2253,
       2502,
       2252,
-      2501
+      2501,
+      3253
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2529.9
+    "openvpn_avg_ms": 2602.2
   },
   "211.104.245.92:995": {
     "ip": "211.104.245.92",
@@ -32005,14 +32103,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798006314,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 202,
-    "passes": 202,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 203,
+    "passes": 203,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      213,
       172,
       187,
       188,
@@ -32035,15 +32132,15 @@
       170,
       203,
       169,
-      177
+      177,
+      217
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 177,
-    "avg_ms": 183.8,
-    "openvpn_last_ms": 3001,
+    "last_ms": 217,
+    "avg_ms": 184.0,
+    "openvpn_last_ms": 2754,
     "openvpn_recent_ms": [
-      2752,
       2504,
       2502,
       3253,
@@ -32066,12 +32163,13 @@
       3002,
       null,
       3253,
-      3001
+      3001,
+      2754
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.9583,
-    "openvpn_avg_ms": 2904.5
+    "openvpn_avg_ms": 2904.6
   },
   "211.114.179.22:995": {
     "ip": "211.114.179.22",
@@ -32366,14 +32464,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798416652,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 88,
-    "passes": 86,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 89,
+    "passes": 87,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      130,
       121,
       143,
       154,
@@ -32396,15 +32493,15 @@
       132,
       123,
       152,
-      159
+      159,
+      173
     ],
     "grade": "S",
     "success_rate": 0.9583,
-    "last_ms": 159,
-    "avg_ms": 372.9,
-    "openvpn_last_ms": 2252,
+    "last_ms": 173,
+    "avg_ms": 374.7,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      2002,
       2252,
       2252,
       2251,
@@ -32427,12 +32524,13 @@
       2251,
       2253,
       2252,
-      2252
+      2252,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.875,
-    "openvpn_avg_ms": 2454.4
+    "openvpn_avg_ms": 2478.2
   },
   "211.184.149.149:995": {
     "ip": "211.184.149.149",
@@ -33178,14 +33276,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798470655,
     "last_seen": 1798807404,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 76,
-    "passes": 76,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 77,
+    "passes": 77,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      162,
       130,
       189,
       136,
@@ -33208,15 +33305,15 @@
       132,
       193,
       145,
-      158
+      158,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 154.7,
+    "last_ms": 175,
+    "avg_ms": 155.2,
     "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
-      2503,
       2255,
       2501,
       2252,
@@ -33239,9 +33336,10 @@
       2001,
       2501,
       2502,
+      2503,
       2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.75,
     "openvpn_avg_ms": 2349.3
@@ -33588,14 +33686,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798444976,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 27,
-    "passes": 25,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 28,
+    "passes": 26,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      174,
       131,
       165,
       175,
@@ -33618,13 +33715,14 @@
       157,
       188,
       141,
-      158
+      158,
+      175
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 158,
-    "avg_ms": 153.9,
-    "openvpn_last_ms": 2501,
+    "last_ms": 175,
+    "avg_ms": 154.0,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2252,
       2752,
@@ -33642,12 +33740,13 @@
       2503,
       2752,
       2251,
-      2501
+      2501,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2354.8
+    "openvpn_avg_ms": 2363.1
   },
   "211.198.56.62:995": {
     "ip": "211.198.56.62",
@@ -35515,14 +35614,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797975678,
     "last_seen": 1798810905,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 166,
-    "passes": 158,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 167,
+    "passes": 159,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      183,
       165,
       185,
       129,
@@ -35545,13 +35643,14 @@
       145,
       193,
       149,
-      163
+      163,
+      179
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 163,
-    "avg_ms": 166.5,
-    "openvpn_last_ms": 2251,
+    "last_ms": 179,
+    "avg_ms": 166.3,
+    "openvpn_last_ms": 2504,
     "openvpn_recent_ms": [
       2001,
       2503,
@@ -35570,12 +35669,13 @@
       2252,
       2751,
       2253,
-      2251
+      2251,
+      2504
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.9444,
-    "openvpn_avg_ms": 2414.0
+    "openvpn_success_rate": 0.9474,
+    "openvpn_avg_ms": 2419.0
   },
   "211.248.106.139:1375": {
     "ip": "211.248.106.139",
@@ -35605,29 +35705,6 @@
     "openvpn_failures": 1,
     "openvpn_success_rate": 0.0,
     "openvpn_avg_ms": null
-  },
-  "211.248.16.60:995": {
-    "ip": "211.248.16.60",
-    "port": 995,
-    "isp": "kr-vpngate",
-    "first_seen": 1798216803,
-    "last_seen": 1798216803,
-    "last_test": 1798222545,
-    "last_ok": 1798219119,
-    "checks": 4,
-    "passes": 2,
-    "failures": 2,
-    "attempts": 3,
-    "recent_ms": [
-      167,
-      174,
-      null,
-      null
-    ],
-    "grade": "new",
-    "success_rate": 0.5,
-    "last_ms": null,
-    "avg_ms": 170.5
   },
   "211.248.205.228:1830": {
     "ip": "211.248.205.228",
@@ -36669,30 +36746,32 @@
     "isp": "kr-vpngate",
     "first_seen": 1798816313,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 3,
-    "passes": 3,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 4,
+    "passes": 4,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
       189,
       144,
-      158
+      158,
+      173
     ],
     "grade": "new",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 163.7,
-    "openvpn_last_ms": 2501,
+    "last_ms": 173,
+    "avg_ms": 166.0,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2502,
       2252,
-      2501
+      2501,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 1.0,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.75,
     "openvpn_avg_ms": 2418.3
   },
   "211.54.245.101:995": {
@@ -37017,14 +37096,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797990135,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 53,
-    "passes": 46,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 54,
+    "passes": 47,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      133,
       184,
       126,
       130,
@@ -37047,15 +37125,15 @@
       168,
       190,
       145,
-      157
+      157,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 157,
-    "avg_ms": 151.8,
-    "openvpn_last_ms": 2504,
+    "last_ms": 175,
+    "avg_ms": 153.5,
+    "openvpn_last_ms": 2757,
     "openvpn_recent_ms": [
-      2002,
       2502,
       2252,
       2252,
@@ -37078,12 +37156,13 @@
       2006,
       2754,
       2254,
-      2504
+      2504,
+      2757
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2356.7
+    "openvpn_avg_ms": 2388.2
   },
   "218.147.108.241:995": {
     "ip": "218.147.108.241",
@@ -38301,14 +38380,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797950465,
     "last_seen": 1798819913,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 89,
-    "passes": 78,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 90,
+    "passes": 79,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      185,
       162,
       158,
       178,
@@ -38331,21 +38409,23 @@
       null,
       null,
       null,
-      170
+      170,
+      175
     ],
     "grade": "B",
     "success_rate": 0.7083,
-    "last_ms": 170,
-    "avg_ms": 163.6,
-    "openvpn_last_ms": 2501,
+    "last_ms": 175,
+    "avg_ms": 163.0,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       null,
-      2501
+      2501,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.5,
-    "openvpn_avg_ms": 2501.0
+    "openvpn_success_rate": 0.6667,
+    "openvpn_avg_ms": 2501.5
   },
   "218.159.30.243:995": {
     "ip": "218.159.30.243",
@@ -38823,14 +38903,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798107154,
     "last_seen": 1798807404,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 125,
-    "passes": 120,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 126,
+    "passes": 121,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      160,
       181,
       181,
       169,
@@ -38853,13 +38932,14 @@
       134,
       190,
       144,
-      158
+      158,
+      182
     ],
     "grade": "A",
     "success_rate": 0.8333,
-    "last_ms": 158,
-    "avg_ms": 158.4,
-    "openvpn_last_ms": 2502,
+    "last_ms": 182,
+    "avg_ms": 159.5,
+    "openvpn_last_ms": 2752,
     "openvpn_recent_ms": [
       2252,
       2504,
@@ -38876,12 +38956,13 @@
       2252,
       2752,
       2252,
-      2502
+      2502,
+      2752
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.875,
-    "openvpn_avg_ms": 2448.6
+    "openvpn_success_rate": 0.8824,
+    "openvpn_avg_ms": 2468.8
   },
   "220.116.248.148:995": {
     "ip": "220.116.248.148",
@@ -39191,10 +39272,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798085488,
     "last_seen": 1798805497,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 23,
-    "passes": 14,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 24,
+    "passes": 15,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -39220,13 +39301,14 @@
       134,
       192,
       144,
-      159
+      159,
+      175
     ],
     "grade": "B",
-    "success_rate": 0.6087,
-    "last_ms": 159,
-    "avg_ms": 160.3,
-    "openvpn_last_ms": 2501,
+    "success_rate": 0.625,
+    "last_ms": 175,
+    "avg_ms": 161.3,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2252,
       2502,
@@ -39236,12 +39318,13 @@
       2251,
       2502,
       2253,
-      2501
+      2501,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2418.4
+    "openvpn_avg_ms": 2426.8
   },
   "220.118.173.143:995": {
     "ip": "220.118.173.143",
@@ -40430,14 +40513,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798731683,
     "last_seen": 1798814538,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 39,
-    "passes": 37,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 40,
+    "passes": 38,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      137,
       175,
       183,
       159,
@@ -40460,15 +40542,15 @@
       159,
       190,
       144,
-      164
+      164,
+      174
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 164,
-    "avg_ms": 156.6,
-    "openvpn_last_ms": 2501,
+    "last_ms": 174,
+    "avg_ms": 158.3,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
-      2255,
       2505,
       null,
       2502,
@@ -40491,12 +40573,13 @@
       2252,
       2503,
       2252,
-      2501
+      2501,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.875,
-    "openvpn_avg_ms": 2323.8
+    "openvpn_avg_ms": 2335.6
   },
   "220.126.115.159:995": {
     "ip": "220.126.115.159",
@@ -40661,14 +40744,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798029695,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 81,
-    "passes": 66,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 82,
+    "passes": 67,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      134,
       null,
       null,
       196,
@@ -40691,13 +40773,14 @@
       157,
       177,
       142,
-      158
+      158,
+      175
     ],
     "grade": "A",
     "success_rate": 0.8333,
-    "last_ms": 158,
-    "avg_ms": 163.3,
-    "openvpn_last_ms": 2502,
+    "last_ms": 175,
+    "avg_ms": 165.4,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2502,
       2502,
@@ -40719,12 +40802,13 @@
       2252,
       2502,
       2503,
-      2502
+      2502,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.9048,
-    "openvpn_avg_ms": 2409.8
+    "openvpn_success_rate": 0.9091,
+    "openvpn_avg_ms": 2414.4
   },
   "220.126.72.163:995": {
     "ip": "220.126.72.163",
@@ -41192,30 +41276,32 @@
     "isp": "kr-vpngate",
     "first_seen": 1798816313,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 3,
-    "passes": 3,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 4,
+    "passes": 4,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
       192,
       144,
-      162
+      162,
+      176
     ],
     "grade": "new",
     "success_rate": 1.0,
-    "last_ms": 162,
-    "avg_ms": 166.0,
+    "last_ms": 176,
+    "avg_ms": 168.5,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2503,
       2252,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.6667,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.5,
     "openvpn_avg_ms": 2377.5
   },
   "220.70.30.200:995": {
@@ -41295,28 +41381,30 @@
     "isp": "kr-vpngate",
     "first_seen": 1798816313,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 3,
-    "passes": 3,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 4,
+    "passes": 4,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
       206,
       149,
-      165
+      165,
+      178
     ],
     "grade": "new",
     "success_rate": 1.0,
-    "last_ms": 165,
-    "avg_ms": 173.3,
+    "last_ms": 178,
+    "avg_ms": 174.5,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2752,
       2252,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
     "openvpn_avg_ms": 2502.0
@@ -41704,29 +41792,31 @@
     "isp": "kr-vpngate",
     "first_seen": 1798818173,
     "last_seen": 1798819913,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 2,
-    "passes": 2,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 3,
+    "passes": 3,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
       144,
-      157
+      157,
+      175
     ],
     "grade": "new",
     "success_rate": 1.0,
-    "last_ms": 157,
-    "avg_ms": 150.5,
-    "openvpn_last_ms": 2251,
+    "last_ms": 175,
+    "avg_ms": 158.7,
+    "openvpn_last_ms": 2506,
     "openvpn_recent_ms": [
       2251,
-      2251
+      2251,
+      2506
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2251.0
+    "openvpn_avg_ms": 2336.0
   },
   "220.76.142.202:995": {
     "ip": "220.76.142.202",
@@ -42657,15 +42747,14 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798029695,
-    "last_seen": 1798776692,
-    "last_test": 1798796844,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
     "last_ok": 1798796844,
-    "checks": 26,
+    "checks": 27,
     "passes": 18,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
-      186,
       190,
       165,
       null,
@@ -42688,13 +42777,14 @@
       179,
       148,
       168,
-      163
+      163,
+      null
     ],
     "grade": "B",
-    "success_rate": 0.6667,
-    "last_ms": 163,
-    "avg_ms": 161.1,
-    "openvpn_last_ms": 3003,
+    "success_rate": 0.625,
+    "last_ms": null,
+    "avg_ms": 159.5,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2752,
       null,
@@ -42708,11 +42798,12 @@
       2752,
       2752,
       3005,
-      3003
+      3003,
+      null
     ],
     "openvpn_last_ok": 1798796844,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 0.9231,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.8571,
     "openvpn_avg_ms": 2752.2
   },
   "220.87.114.53:1658": {
@@ -43661,10 +43752,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798776692,
     "last_seen": 1798814538,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 23,
-    "passes": 23,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 24,
+    "passes": 24,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -43690,13 +43781,14 @@
       152,
       193,
       143,
-      166
+      166,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 166,
-    "avg_ms": 157.0,
-    "openvpn_last_ms": 2251,
+    "last_ms": 174,
+    "avg_ms": 157.8,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2253,
       2002,
@@ -43720,12 +43812,13 @@
       2251,
       2501,
       2252,
-      2251
+      2251,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.8696,
-    "openvpn_avg_ms": 2414.8
+    "openvpn_success_rate": 0.875,
+    "openvpn_avg_ms": 2419.0
   },
   "221.146.187.224:995": {
     "ip": "221.146.187.224",
@@ -44270,12 +44363,12 @@
     "isp": "kr-vpngate",
     "first_seen": 1798803687,
     "last_seen": 1798803687,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 10,
+    "checks": 11,
     "passes": 10,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       135,
       124,
@@ -44286,11 +44379,12 @@
       160,
       188,
       151,
-      158
+      158,
+      null
     ],
     "grade": "S",
-    "success_rate": 1.0,
-    "last_ms": 158,
+    "success_rate": 0.9091,
+    "last_ms": null,
     "avg_ms": 160.1,
     "openvpn_last_ms": null,
     "openvpn_recent_ms": [
@@ -44303,11 +44397,12 @@
       2502,
       2504,
       2255,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.9,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.8182,
     "openvpn_avg_ms": 2364.4
   },
   "221.150.184.121:995": {
@@ -44316,14 +44411,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797957706,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 73,
-    "passes": 50,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 74,
+    "passes": 51,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      null,
       null,
       176,
       1188,
@@ -44346,15 +44440,15 @@
       150,
       190,
       144,
-      162
+      162,
+      182
     ],
     "grade": "A",
-    "success_rate": 0.8333,
-    "last_ms": 162,
-    "avg_ms": 382.7,
-    "openvpn_last_ms": 2501,
+    "success_rate": 0.875,
+    "last_ms": 182,
+    "avg_ms": 373.1,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      null,
       null,
       4503,
       9760,
@@ -44377,12 +44471,13 @@
       2252,
       2501,
       2502,
-      2501
+      2501,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.8333,
-    "openvpn_avg_ms": 3240.2
+    "openvpn_success_rate": 0.875,
+    "openvpn_avg_ms": 3205.0
   },
   "221.150.46.213:995": {
     "ip": "221.150.46.213",
@@ -44598,12 +44693,12 @@
     "isp": "kr-vpngate",
     "first_seen": 1798629737,
     "last_seen": 1798807404,
-    "last_test": 1798819913,
+    "last_test": 1798821746,
     "last_ok": 1798819913,
-    "checks": 21,
+    "checks": 22,
     "passes": 19,
-    "failures": 0,
-    "attempts": 1,
+    "failures": 1,
+    "attempts": 3,
     "recent_ms": [
       143,
       134,
@@ -44625,13 +44720,14 @@
       145,
       187,
       144,
-      158
+      158,
+      null
     ],
-    "grade": "S",
-    "success_rate": 0.9048,
-    "last_ms": 158,
+    "grade": "A",
+    "success_rate": 0.8636,
+    "last_ms": null,
     "avg_ms": 157.4,
-    "openvpn_last_ms": 2251,
+    "openvpn_last_ms": null,
     "openvpn_recent_ms": [
       2252,
       2254,
@@ -44653,11 +44749,12 @@
       2251,
       2502,
       2252,
-      2251
+      2251,
+      null
     ],
     "openvpn_last_ok": 1798819913,
-    "openvpn_failures": 0,
-    "openvpn_success_rate": 0.9048,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.8636,
     "openvpn_avg_ms": 2358.2
   },
   "221.153.26.236:995": {
@@ -44691,6 +44788,34 @@
     "success_rate": 0.9231,
     "last_ms": 188,
     "avg_ms": 164.8
+  },
+  "221.153.79.143:995": {
+    "ip": "221.153.79.143",
+    "port": 995,
+    "isp": "kr-vpngate",
+    "first_seen": 1798821746,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": null,
+    "checks": 1,
+    "passes": 0,
+    "failures": 1,
+    "attempts": 3,
+    "recent_ms": [
+      null
+    ],
+    "grade": "new",
+    "success_rate": 0.0,
+    "last_ms": null,
+    "avg_ms": null,
+    "openvpn_last_ms": null,
+    "openvpn_recent_ms": [
+      null
+    ],
+    "openvpn_last_ok": null,
+    "openvpn_failures": 1,
+    "openvpn_success_rate": 0.0,
+    "openvpn_avg_ms": null
   },
   "221.153.85.199:995": {
     "ip": "221.153.85.199",
@@ -44752,10 +44877,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798812701,
     "last_seen": 1798812701,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 5,
-    "passes": 5,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 6,
+    "passes": 6,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -44763,24 +44888,26 @@
       147,
       191,
       144,
-      158
+      158,
+      174
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 159.8,
-    "openvpn_last_ms": 2251,
+    "last_ms": 174,
+    "avg_ms": 162.2,
+    "openvpn_last_ms": 2505,
     "openvpn_recent_ms": [
       2502,
       2252,
       3255,
       2502,
-      2251
+      2251,
+      2505
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2552.4
+    "openvpn_avg_ms": 2544.5
   },
   "221.154.140.201:995": {
     "ip": "221.154.140.201",
@@ -44983,10 +45110,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1797991934,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 16,
-    "passes": 12,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 17,
+    "passes": 13,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -45005,13 +45132,14 @@
       135,
       190,
       144,
-      160
+      160,
+      177
     ],
     "grade": "A",
-    "success_rate": 0.75,
-    "last_ms": 160,
-    "avg_ms": 156.5,
-    "openvpn_last_ms": 2501,
+    "success_rate": 0.7647,
+    "last_ms": 177,
+    "avg_ms": 158.1,
+    "openvpn_last_ms": 2753,
     "openvpn_recent_ms": [
       2251,
       2252,
@@ -45023,12 +45151,13 @@
       2251,
       2502,
       2252,
-      2501
+      2501,
+      2753
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2388.3
+    "openvpn_avg_ms": 2418.7
   },
   "221.158.187.238:1919": {
     "ip": "221.158.187.238",
@@ -45092,46 +45221,6 @@
     "success_rate": 1.0,
     "last_ms": 154,
     "avg_ms": 147.6
-  },
-  "221.158.83.32:995": {
-    "ip": "221.158.83.32",
-    "port": 995,
-    "isp": "kr-vpngate",
-    "first_seen": 1798184752,
-    "last_seen": 1798216803,
-    "last_test": 1798224317,
-    "last_ok": 1798220864,
-    "checks": 21,
-    "passes": 19,
-    "failures": 2,
-    "attempts": 3,
-    "recent_ms": [
-      136,
-      158,
-      136,
-      158,
-      135,
-      160,
-      135,
-      159,
-      126,
-      159,
-      160,
-      179,
-      153,
-      157,
-      125,
-      174,
-      166,
-      170,
-      135,
-      null,
-      null
-    ],
-    "grade": "S",
-    "success_rate": 0.9048,
-    "last_ms": null,
-    "avg_ms": 151.6
   },
   "221.158.83.81:995": {
     "ip": "221.158.83.81",
@@ -46834,10 +46923,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798805497,
     "last_seen": 1798805497,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 9,
-    "passes": 9,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 10,
+    "passes": 10,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -46849,12 +46938,13 @@
       131,
       189,
       147,
-      160
+      160,
+      176
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 160,
-    "avg_ms": 160.3,
+    "last_ms": 176,
+    "avg_ms": 161.9,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2252,
@@ -46865,12 +46955,13 @@
       2253,
       2753,
       2252,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2419.2
+    "openvpn_avg_ms": 2427.5
   },
   "222.102.26.216:995": {
     "ip": "222.102.26.216",
@@ -47265,15 +47356,14 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798159263,
-    "last_seen": 1798787483,
-    "last_test": 1798807404,
-    "last_ok": 1798807404,
-    "checks": 70,
-    "passes": 58,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 71,
+    "passes": 59,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      157,
       159,
       129,
       175,
@@ -47296,15 +47386,15 @@
       151,
       135,
       126,
-      174
+      174,
+      182
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 174,
-    "avg_ms": 150.8,
-    "openvpn_last_ms": 2502,
+    "last_ms": 182,
+    "avg_ms": 151.9,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
-      2253,
       2251,
       2002,
       2501,
@@ -47327,12 +47417,13 @@
       2252,
       2251,
       2002,
-      2502
+      2502,
+      2503
     ],
-    "openvpn_last_ok": 1798807404,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.9167,
-    "openvpn_avg_ms": 2342.8
+    "openvpn_avg_ms": 2354.1
   },
   "222.107.41.45:995": {
     "ip": "222.107.41.45",
@@ -47947,14 +48038,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1797977488,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 55,
-    "passes": 29,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 56,
+    "passes": 30,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      131,
       183,
       122,
       null,
@@ -47977,23 +48067,25 @@
       null,
       null,
       143,
-      160
+      160,
+      173
     ],
     "grade": "B",
     "success_rate": 0.5,
-    "last_ms": 160,
-    "avg_ms": 151.9,
-    "openvpn_last_ms": 2501,
+    "last_ms": 173,
+    "avg_ms": 155.4,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       null,
       null,
       2252,
-      2501
+      2501,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.5,
-    "openvpn_avg_ms": 2376.5
+    "openvpn_success_rate": 0.6,
+    "openvpn_avg_ms": 2418.3
   },
   "222.112.158.55:995": {
     "ip": "222.112.158.55",
@@ -48245,14 +48337,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798672289,
     "last_seen": 1798819913,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 28,
-    "passes": 28,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 29,
+    "passes": 29,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      159,
       177,
       137,
       136,
@@ -48275,15 +48366,15 @@
       144,
       200,
       145,
-      160
+      160,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 160,
-    "avg_ms": 157.4,
-    "openvpn_last_ms": 2251,
+    "last_ms": 175,
+    "avg_ms": 158.1,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
-      2255,
       2502,
       2257,
       2258,
@@ -48306,12 +48397,13 @@
       2251,
       2502,
       2251,
-      2251
+      2251,
+      2503
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.9167,
-    "openvpn_avg_ms": 2355.4
+    "openvpn_avg_ms": 2366.6
   },
   "222.116.58.236:1658": {
     "ip": "222.116.58.236",
@@ -49316,28 +49408,30 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798758717,
-    "last_seen": 1798758717,
-    "last_test": 1798758717,
-    "last_ok": null,
-    "checks": 1,
-    "passes": 0,
-    "failures": 1,
-    "attempts": 3,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 2,
+    "passes": 1,
+    "failures": 0,
+    "attempts": 1,
     "recent_ms": [
-      null
+      null,
+      174
     ],
     "grade": "new",
-    "success_rate": 0.0,
-    "last_ms": null,
-    "avg_ms": null,
-    "openvpn_last_ms": null,
+    "success_rate": 0.5,
+    "last_ms": 174,
+    "avg_ms": 174.0,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      null
+      null,
+      2502
     ],
-    "openvpn_last_ok": null,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.0,
-    "openvpn_avg_ms": null
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 0.5,
+    "openvpn_avg_ms": 2502.0
   },
   "222.96.65.35:995": {
     "ip": "222.96.65.35",
@@ -49789,14 +49883,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798116221,
     "last_seen": 1798809088,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 74,
-    "passes": 72,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 75,
+    "passes": 73,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      182,
       null,
       null,
       152,
@@ -49819,13 +49912,14 @@
       127,
       197,
       147,
-      163
+      163,
+      179
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 163,
-    "avg_ms": 164.0,
-    "openvpn_last_ms": 2252,
+    "last_ms": 179,
+    "avg_ms": 163.8,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2502,
       2502,
@@ -49833,12 +49927,13 @@
       2251,
       2502,
       2251,
-      2252
+      2252,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2394.6
+    "openvpn_avg_ms": 2408.0
   },
   "27.124.141.213:1348": {
     "ip": "27.124.141.213",
@@ -50379,28 +50474,30 @@
     "isp": "kr-vpngate",
     "first_seen": 1798816313,
     "last_seen": 1798818173,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 3,
-    "passes": 3,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 4,
+    "passes": 4,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
       199,
       142,
-      157
+      157,
+      174
     ],
     "grade": "new",
     "success_rate": 1.0,
-    "last_ms": 157,
-    "avg_ms": 166.0,
+    "last_ms": 174,
+    "avg_ms": 168.0,
     "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2752,
       2252,
+      2502,
       2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
     "openvpn_avg_ms": 2502.0
@@ -50623,15 +50720,14 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798177314,
-    "last_seen": 1798809088,
-    "last_test": 1798819913,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
     "last_ok": 1798818173,
-    "checks": 39,
+    "checks": 40,
     "passes": 35,
-    "failures": 1,
+    "failures": 2,
     "attempts": 3,
     "recent_ms": [
-      null,
       125,
       183,
       136,
@@ -50654,6 +50750,7 @@
       161,
       190,
       145,
+      null,
       null
     ],
     "grade": "A",
@@ -50684,11 +50781,12 @@
       2252,
       null,
       2252,
+      null,
       null
     ],
     "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.8696,
+    "openvpn_failures": 2,
+    "openvpn_success_rate": 0.8333,
     "openvpn_avg_ms": 2464.4
   },
   "49.169.84.90:995": {
@@ -51072,31 +51170,33 @@
     "isp": "kr-vpngate",
     "first_seen": 1798816313,
     "last_seen": 1798816313,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 3,
-    "passes": 3,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 4,
+    "passes": 4,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
       191,
       147,
-      162
+      162,
+      181
     ],
     "grade": "new",
     "success_rate": 1.0,
-    "last_ms": 162,
-    "avg_ms": 166.7,
-    "openvpn_last_ms": 2252,
+    "last_ms": 181,
+    "avg_ms": 170.2,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
       2752,
       2253,
-      2252
+      2252,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 1.0,
-    "openvpn_avg_ms": 2419.0
+    "openvpn_avg_ms": 2439.8
   },
   "58.224.95.183:995": {
     "ip": "58.224.95.183",
@@ -52142,15 +52242,14 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798191815,
-    "last_seen": 1798807404,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 60,
-    "passes": 54,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 61,
+    "passes": 55,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      140,
       null,
       null,
       132,
@@ -52173,15 +52272,15 @@
       156,
       191,
       142,
-      159
+      159,
+      175
     ],
     "grade": "S",
     "success_rate": 0.9167,
-    "last_ms": 159,
-    "avg_ms": 158.8,
-    "openvpn_last_ms": 2501,
+    "last_ms": 175,
+    "avg_ms": 160.4,
+    "openvpn_last_ms": 2502,
     "openvpn_recent_ms": [
-      2251,
       null,
       null,
       2252,
@@ -52204,12 +52303,13 @@
       2253,
       2752,
       2502,
-      2501
+      2501,
+      2502
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.9167,
-    "openvpn_avg_ms": 2422.4
+    "openvpn_avg_ms": 2433.8
   },
   "59.12.40.220:995": {
     "ip": "59.12.40.220",
@@ -53465,14 +53565,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798751481,
     "last_seen": 1798801963,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 25,
-    "passes": 25,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 26,
+    "passes": 26,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      167,
       185,
       137,
       177,
@@ -53495,15 +53594,15 @@
       128,
       194,
       144,
-      158
+      158,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 158,
-    "avg_ms": 161.0,
-    "openvpn_last_ms": 2252,
+    "last_ms": 175,
+    "avg_ms": 161.3,
+    "openvpn_last_ms": 2504,
     "openvpn_recent_ms": [
-      2502,
       2752,
       2252,
       2503,
@@ -53526,12 +53625,13 @@
       2252,
       2502,
       2252,
-      2252
+      2252,
+      2504
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
     "openvpn_success_rate": 0.9583,
-    "openvpn_avg_ms": 2382.7
+    "openvpn_avg_ms": 2382.8
   },
   "59.24.149.18:995": {
     "ip": "59.24.149.18",
@@ -54516,10 +54616,10 @@
     "isp": "kr-vpngate",
     "first_seen": 1798765946,
     "last_seen": 1798810905,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 20,
-    "passes": 20,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 21,
+    "passes": 21,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
@@ -54542,13 +54642,14 @@
       133,
       198,
       144,
-      159
+      159,
+      177
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 159,
-    "avg_ms": 157.6,
-    "openvpn_last_ms": null,
+    "last_ms": 177,
+    "avg_ms": 158.5,
+    "openvpn_last_ms": 2503,
     "openvpn_recent_ms": [
       2251,
       2506,
@@ -54569,12 +54670,13 @@
       2254,
       2751,
       2252,
-      null
+      null,
+      2503
     ],
-    "openvpn_last_ok": 1798818173,
-    "openvpn_failures": 1,
-    "openvpn_success_rate": 0.9,
-    "openvpn_avg_ms": 2378.5
+    "openvpn_last_ok": 1798821746,
+    "openvpn_failures": 0,
+    "openvpn_success_rate": 0.9048,
+    "openvpn_avg_ms": 2385.1
   },
   "59.6.106.215:995": {
     "ip": "59.6.106.215",
@@ -55825,14 +55927,13 @@
     "isp": "kr-vpngate",
     "first_seen": 1798488671,
     "last_seen": 1798810905,
-    "last_test": 1798819913,
-    "last_ok": 1798819913,
-    "checks": 35,
-    "passes": 35,
+    "last_test": 1798821746,
+    "last_ok": 1798821746,
+    "checks": 36,
+    "passes": 36,
     "failures": 0,
     "attempts": 1,
     "recent_ms": [
-      177,
       162,
       131,
       133,
@@ -55855,13 +55956,14 @@
       135,
       191,
       145,
-      163
+      163,
+      175
     ],
     "grade": "S",
     "success_rate": 1.0,
-    "last_ms": 163,
-    "avg_ms": 158.0,
-    "openvpn_last_ms": 2001,
+    "last_ms": 175,
+    "avg_ms": 157.9,
+    "openvpn_last_ms": 2752,
     "openvpn_recent_ms": [
       null,
       null,
@@ -55870,12 +55972,13 @@
       2504,
       2502,
       2252,
-      2001
+      2001,
+      2752
     ],
-    "openvpn_last_ok": 1798819913,
+    "openvpn_last_ok": 1798821746,
     "openvpn_failures": 0,
-    "openvpn_success_rate": 0.75,
-    "openvpn_avg_ms": 2376.8
+    "openvpn_success_rate": 0.7778,
+    "openvpn_avg_ms": 2430.4
   },
   "61.78.218.137:995": {
     "ip": "61.78.218.137",
@@ -56456,20 +56559,21 @@
     "port": 995,
     "isp": "kr-vpngate",
     "first_seen": 1798769483,
-    "last_seen": 1798796844,
-    "last_test": 1798796844,
+    "last_seen": 1798821746,
+    "last_test": 1798821746,
     "last_ok": null,
-    "checks": 4,
+    "checks": 5,
     "passes": 0,
-    "failures": 4,
+    "failures": 5,
     "attempts": 3,
     "recent_ms": [
       null,
       null,
       null,
+      null,
       null
     ],
-    "grade": "new",
+    "grade": "D",
     "success_rate": 0.0,
     "last_ms": null,
     "avg_ms": null,
@@ -56478,10 +56582,11 @@
       null,
       null,
       null,
+      null,
       null
     ],
     "openvpn_last_ok": null,
-    "openvpn_failures": 4,
+    "openvpn_failures": 5,
     "openvpn_success_rate": 0.0,
     "openvpn_avg_ms": null
   },
