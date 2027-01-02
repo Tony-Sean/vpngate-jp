@@ -1,14 +1,14 @@
 {
-  "updated_at": 1798886938,
-  "event": "schedule",
-  "run_id": "53286659021",
-  "fresh": 5,
-  "retained": 46,
-  "tcp_passed": 51,
-  "tcp_tested": 54,
-  "openvpn_passed": 46,
-  "openvpn_tested": 51,
-  "published": 51,
+  "updated_at": 1798888161,
+  "event": "workflow_dispatch",
+  "run_id": "53288781797",
+  "fresh": 13,
+  "retained": 44,
+  "tcp_passed": 63,
+  "tcp_tested": 68,
+  "openvpn_passed": 52,
+  "openvpn_tested": 63,
+  "published": 57,
   "nodes": {
     "101.111.161.173": {
       "port": 1562,
@@ -311,10 +311,10 @@
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8333,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.7917,
+      "connection_status": "openvpn_failed"
     },
     "106.155.69.27": {
       "port": 1507,
@@ -649,7 +649,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "106.176.194.96": {
       "port": 1325,
@@ -923,8 +923,8 @@
       "checked_at": 1798871954,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2752,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2503,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -1308,6 +1308,15 @@
       "openvpn_success_rate": 0.1,
       "connection_status": "openvpn_failed"
     },
+    "113.144.29.135": {
+      "port": 1858,
+      "isp": "dion.ne.jp",
+      "last_seen": 1798888161,
+      "reputation": "proxy",
+      "checked_at": 1798888161,
+      "published": false,
+      "state": "proxy"
+    },
     "113.147.46.126": {
       "port": 1875,
       "isp": "dion.ne.jp",
@@ -1425,11 +1434,11 @@
       "checked_at": 1798879168,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886362,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.6667,
-      "connection_status": "openvpn_failed"
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2254,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.7083,
+      "connection_status": "verified"
     },
     "113.153.88.108": {
       "port": 1566,
@@ -1533,11 +1542,11 @@
     "113.155.88.182": {
       "port": 1641,
       "isp": "commufa.jp",
-      "last_seen": 1798398570,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798398570,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "113.156.114.85": {
       "port": 1412,
@@ -1565,8 +1574,8 @@
       "checked_at": 1798871954,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 3502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -1762,14 +1771,14 @@
     "114.181.167.143": {
       "port": 995,
       "isp": "plala.or.jp",
-      "last_seen": 1798871954,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798871954,
       "published": false,
-      "state": "absent",
+      "state": "ok",
       "openvpn_last_ok": 1798877360,
       "openvpn_last_ms": null,
-      "openvpn_failures": 2,
+      "openvpn_failures": 3,
       "openvpn_success_rate": 0.7083,
       "connection_status": "openvpn_failed"
     },
@@ -1836,12 +1845,12 @@
     "114.186.43.219": {
       "port": 1616,
       "isp": "plala.or.jp",
-      "last_seen": 1798861165,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798866572,
-      "published": false,
-      "state": "absent",
-      "openvpn_last_ok": 1798880968,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
@@ -1895,11 +1904,11 @@
     "114.19.144.13": {
       "port": 1679,
       "isp": "dion.ne.jp",
-      "last_seen": 1798873758,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798871954,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "114.19.166.236": {
       "port": 1903,
@@ -1950,8 +1959,8 @@
       "checked_at": 1798880968,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
       "connection_status": "verified"
@@ -1982,8 +1991,8 @@
       "checked_at": 1798875568,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2501,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
       "connection_status": "verified"
@@ -2019,11 +2028,16 @@
     "115.162.64.231": {
       "port": 1808,
       "isp": "so-net.ne.jp",
-      "last_seen": 1798439943,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
-      "checked_at": 1798439943,
-      "published": false,
-      "state": "absent"
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 1.0,
+      "connection_status": "verified"
     },
     "115.162.68.204": {
       "port": 1599,
@@ -2198,24 +2212,24 @@
       "checked_at": 1798882813,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8,
+      "openvpn_success_rate": 0.8125,
       "connection_status": "verified"
     },
     "115.38.103.41": {
       "port": 1908,
       "isp": "commufa.jp",
-      "last_seen": 1798805368,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
-      "checked_at": 1798805368,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent",
+      "state": "ok",
       "openvpn_last_ok": 1798817990,
       "openvpn_last_ms": null,
-      "openvpn_failures": 2,
-      "openvpn_success_rate": 0.7,
+      "openvpn_failures": 3,
+      "openvpn_success_rate": 0.6364,
       "connection_status": "openvpn_failed"
     },
     "115.38.140.80": {
@@ -2290,23 +2304,23 @@
       "checked_at": 1798877360,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2501,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.55,
+      "openvpn_success_rate": 0.5714,
       "connection_status": "verified"
     },
     "116.67.212.245": {
       "port": 1254,
       "isp": "nuro.jp",
-      "last_seen": 1798825198,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
-      "checked_at": 1798825198,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent",
+      "state": "ok",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
-      "openvpn_failures": 2,
+      "openvpn_failures": 3,
       "openvpn_success_rate": 0.0,
       "connection_status": "openvpn_failed"
     },
@@ -2372,15 +2386,15 @@
     "118.104.178.171": {
       "port": 1878,
       "isp": "commufa.jp",
-      "last_seen": 1798875568,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798868417,
       "published": false,
-      "state": "absent",
+      "state": "ok",
       "openvpn_last_ok": 1798695609,
       "openvpn_last_ms": null,
-      "openvpn_failures": 8,
-      "openvpn_success_rate": 0.3077,
+      "openvpn_failures": 9,
+      "openvpn_success_rate": 0.2857,
       "connection_status": "openvpn_failed"
     },
     "118.104.180.225": {
@@ -2492,15 +2506,15 @@
     "118.104.79.222": {
       "port": 1289,
       "isp": "commufa.jp",
-      "last_seen": 1798871954,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798868417,
       "published": false,
-      "state": "absent",
+      "state": "ok",
       "openvpn_last_ok": 1798871954,
       "openvpn_last_ms": null,
-      "openvpn_failures": 2,
-      "openvpn_success_rate": 0.7917,
+      "openvpn_failures": 3,
+      "openvpn_success_rate": 0.75,
       "connection_status": "openvpn_failed"
     },
     "118.105.135.126": {
@@ -2644,11 +2658,11 @@
     "118.106.240.20": {
       "port": 1803,
       "isp": "commufa.jp",
-      "last_seen": 1798812564,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798812564,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "118.109.228.227": {
       "port": 1797,
@@ -2744,15 +2758,15 @@
     "118.156.149.9": {
       "port": 1863,
       "isp": "dion.ne.jp",
-      "last_seen": 1798886362,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798875568,
       "published": false,
-      "state": "absent",
+      "state": "ok",
       "openvpn_last_ok": 1798796685,
       "openvpn_last_ms": null,
-      "openvpn_failures": 4,
-      "openvpn_success_rate": 0.3333,
+      "openvpn_failures": 5,
+      "openvpn_success_rate": 0.2857,
       "connection_status": "openvpn_failed"
     },
     "118.156.174.68": {
@@ -2803,12 +2817,12 @@
     "118.16.55.224": {
       "port": 1806,
       "isp": "plala.or.jp",
-      "last_seen": 1798879168,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798868417,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.75,
@@ -2826,11 +2840,11 @@
     "118.18.68.86": {
       "port": 1735,
       "isp": "plala.or.jp",
-      "last_seen": 1798875568,
+      "last_seen": 1798888161,
       "reputation": "mobile",
       "checked_at": 1798875568,
       "published": false,
-      "state": "absent"
+      "state": "mobile"
     },
     "118.18.72.161": {
       "port": 1735,
@@ -2847,12 +2861,12 @@
       "last_seen": 1798886362,
       "reputation": "unflagged",
       "checked_at": 1798886362,
-      "published": true,
-      "state": "retry",
+      "published": false,
+      "state": "deprioritized",
       "openvpn_last_ok": 1798886362,
       "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.5,
+      "openvpn_failures": 2,
+      "openvpn_success_rate": 0.3333,
       "connection_status": "tcp_failed"
     },
     "118.20.59.121": {
@@ -2923,10 +2937,10 @@
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 1.0,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.9091,
+      "connection_status": "openvpn_failed"
     },
     "118.240.129.23": {
       "port": 1606,
@@ -2967,7 +2981,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "118.240.70.11": {
       "port": 1329,
@@ -3017,11 +3031,11 @@
     "119.105.51.28": {
       "port": 1499,
       "isp": "dion.ne.jp",
-      "last_seen": 1798850359,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798848557,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "119.105.64.95": {
       "port": 1965,
@@ -3072,11 +3086,11 @@
     "119.171.172.103": {
       "port": 1862,
       "isp": "home.ne.jp",
-      "last_seen": 1798879168,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798864760,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "119.172.22.121": {
       "port": 1439,
@@ -3300,11 +3314,11 @@
       "checked_at": 1798882813,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886362,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.5833,
-      "connection_status": "openvpn_failed"
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2503,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.625,
+      "connection_status": "verified"
     },
     "119.241.231.18": {
       "port": 1656,
@@ -3341,11 +3355,11 @@
     "119.244.114.221": {
       "port": 1426,
       "isp": "mesh.ad.jp",
-      "last_seen": 1798857620,
-      "reputation": "unknown",
-      "checked_at": 1798857620,
+      "last_seen": 1798888161,
+      "reputation": "proxy",
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "119.244.197.254": {
       "port": 1629,
@@ -3516,10 +3530,10 @@
       "checked_at": 1798884567,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2251,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.3333,
+      "openvpn_success_rate": 0.4286,
       "connection_status": "verified"
     },
     "121.105.128.22": {
@@ -3619,12 +3633,12 @@
       "last_seen": 1798886362,
       "reputation": "unflagged",
       "checked_at": 1798886362,
-      "published": true,
-      "state": "retry",
+      "published": false,
+      "state": "deprioritized",
       "openvpn_last_ok": 1798886362,
       "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.4286,
+      "openvpn_failures": 2,
+      "openvpn_success_rate": 0.375,
       "connection_status": "tcp_failed"
     },
     "121.110.237.139": {
@@ -3814,10 +3828,10 @@
       "checked_at": 1798882813,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2501,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.6364,
+      "openvpn_success_rate": 0.6667,
       "connection_status": "verified"
     },
     "121.81.40.211": {
@@ -3842,6 +3856,20 @@
       "openvpn_failures": 2,
       "openvpn_success_rate": 0.3333,
       "connection_status": "openvpn_failed"
+    },
+    "121.81.86.47": {
+      "port": 1247,
+      "isp": "eonet.ne.jp",
+      "last_seen": 1798888161,
+      "reputation": "unflagged",
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 1.0,
+      "connection_status": "verified"
     },
     "121.82.225.157": {
       "port": 1689,
@@ -3965,7 +3993,7 @@
       "checked_at": 1798873758,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.875,
@@ -3988,11 +4016,11 @@
     "121.87.94.200": {
       "port": 1548,
       "isp": "eonet.ne.jp",
-      "last_seen": 1798825496,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798821612,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "122.131.251.197": {
       "port": 1600,
@@ -4006,13 +4034,13 @@
     "122.132.22.60": {
       "port": 1749,
       "isp": "mesh.ad.jp",
-      "last_seen": 1798873758,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798873758,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2253,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.75,
       "connection_status": "verified"
@@ -4235,16 +4263,16 @@
     "124.143.110.37": {
       "port": 1244,
       "isp": "home.ne.jp",
-      "last_seen": 1798857620,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
-      "checked_at": 1798839561,
-      "published": false,
-      "state": "absent",
-      "openvpn_last_ok": 1798812564,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 2,
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
       "openvpn_success_rate": 0.75,
-      "connection_status": "tcp_failed"
+      "connection_status": "verified"
     },
     "124.143.54.156": {
       "port": 1350,
@@ -4628,10 +4656,10 @@
       "checked_at": 1798868417,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2251,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.85,
+      "openvpn_success_rate": 0.8571,
       "connection_status": "verified"
     },
     "125.197.96.63": {
@@ -4783,7 +4811,7 @@
       "reputation": "unflagged",
       "checked_at": 1798866572,
       "published": false,
-      "state": "ok",
+      "state": "absent",
       "openvpn_last_ok": 1798884567,
       "openvpn_last_ms": null,
       "openvpn_failures": 2,
@@ -4830,10 +4858,10 @@
       "checked_at": 1798884567,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 3252,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 4255,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.75,
+      "openvpn_success_rate": 0.8,
       "connection_status": "verified"
     },
     "125.9.221.85": {
@@ -4903,11 +4931,16 @@
     "126.107.121.209": {
       "port": 1426,
       "isp": "bbtec.net",
-      "last_seen": 1798870225,
-      "reputation": "unknown",
-      "checked_at": 1798870225,
-      "published": false,
-      "state": "absent"
+      "last_seen": 1798888161,
+      "reputation": "unflagged",
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.7391,
+      "connection_status": "verified"
     },
     "126.108.185.122": {
       "port": 1628,
@@ -5324,7 +5357,7 @@
       "reputation": "unflagged",
       "checked_at": 1798886938,
       "published": false,
-      "state": "retry",
+      "state": "absent",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
       "openvpn_failures": 1,
@@ -5443,11 +5476,11 @@
     "126.163.155.88": {
       "port": 1646,
       "isp": "bbtec.net",
-      "last_seen": 1798877360,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798877360,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "126.169.77.159": {
       "port": 1288,
@@ -5470,15 +5503,15 @@
     "126.171.168.67": {
       "port": 1515,
       "isp": "bbtec.net",
-      "last_seen": 1798880968,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798871954,
       "published": false,
-      "state": "absent",
+      "state": "watch",
       "openvpn_last_ok": 1798882813,
       "openvpn_last_ms": null,
-      "openvpn_failures": 2,
-      "openvpn_success_rate": 0.2857,
+      "openvpn_failures": 3,
+      "openvpn_success_rate": 0.25,
       "connection_status": "tcp_failed"
     },
     "126.187.171.213": {
@@ -5562,11 +5595,11 @@
     "126.208.100.178": {
       "port": 1256,
       "isp": "bbtec.net",
-      "last_seen": 1798870225,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798862963,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "126.208.66.140": {
       "port": 1402,
@@ -5792,7 +5825,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "126.224.139.122": {
       "port": 1969,
@@ -5843,11 +5876,11 @@
     "126.23.195.153": {
       "port": 1217,
       "isp": "bbtec.net",
-      "last_seen": 1798884567,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798879168,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "126.234.237.89": {
       "port": 1833,
@@ -5929,11 +5962,16 @@
     "126.24.191.55": {
       "port": 1673,
       "isp": "bbtec.net",
-      "last_seen": 1798774795,
-      "reputation": "unknown",
-      "checked_at": 1798774795,
-      "published": false,
-      "state": "absent"
+      "last_seen": 1798888161,
+      "reputation": "unflagged",
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.6667,
+      "connection_status": "verified"
     },
     "126.25.143.18": {
       "port": 1569,
@@ -6012,13 +6050,13 @@
     "126.26.40.119": {
       "port": 1209,
       "isp": "bbtec.net",
-      "last_seen": 1798875568,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798875568,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 3005,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -6086,8 +6124,8 @@
       "checked_at": 1798877360,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2753,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2255,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -6178,8 +6216,8 @@
       "checked_at": 1798882813,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2252,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2251,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -6209,7 +6247,7 @@
       "reputation": "unflagged",
       "checked_at": 1798711773,
       "published": false,
-      "state": "not_qualified",
+      "state": "absent",
       "openvpn_last_ok": 1798719006,
       "openvpn_last_ms": null,
       "openvpn_failures": 2,
@@ -6721,8 +6759,8 @@
       "checked_at": 1798875568,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 3253,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 3002,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.8333,
       "connection_status": "verified"
@@ -6762,13 +6800,13 @@
     "126.62.77.28": {
       "port": 1522,
       "isp": "bbtec.net",
-      "last_seen": 1798884567,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798884567,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2752,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2251,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.7917,
       "connection_status": "verified"
@@ -6959,8 +6997,8 @@
       "checked_at": 1798868417,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.8333,
       "connection_status": "verified"
@@ -7165,11 +7203,11 @@
     "126.79.74.58": {
       "port": 1938,
       "isp": "bbtec.net",
-      "last_seen": 1798742375,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798742375,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "126.79.91.233": {
       "port": 1504,
@@ -7328,7 +7366,7 @@
       "reputation": "unflagged",
       "checked_at": 1798709954,
       "published": false,
-      "state": "absent",
+      "state": "not_qualified",
       "openvpn_last_ok": 1798650574,
       "openvpn_last_ms": null,
       "openvpn_failures": 3,
@@ -7352,10 +7390,10 @@
       "checked_at": 1798875568,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2501,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2503,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.6667,
+      "openvpn_success_rate": 0.7083,
       "connection_status": "verified"
     },
     "126.91.56.64": {
@@ -7397,11 +7435,11 @@
     "126.93.77.59": {
       "port": 1659,
       "isp": "bbtec.net",
-      "last_seen": 1798873758,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798873758,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "126.94.126.76": {
       "port": 1312,
@@ -7461,8 +7499,8 @@
       "checked_at": 1798879168,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2505,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -7611,7 +7649,7 @@
       "reputation": "unflagged",
       "checked_at": 1798875568,
       "published": false,
-      "state": "ok",
+      "state": "absent",
       "openvpn_last_ok": 1798751008,
       "openvpn_last_ms": null,
       "openvpn_failures": 8,
@@ -8040,7 +8078,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "152.117.147.253": {
       "port": 1285,
@@ -8142,10 +8180,10 @@
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.9565,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.9167,
+      "connection_status": "openvpn_failed"
     },
     "153.135.121.154": {
       "port": 995,
@@ -8164,11 +8202,16 @@
     "153.135.6.164": {
       "port": 1512,
       "isp": "ocn.ne.jp",
-      "last_seen": 1798834199,
-      "reputation": "unknown",
-      "checked_at": 1798834199,
-      "published": false,
-      "state": "absent"
+      "last_seen": 1798888161,
+      "reputation": "unflagged",
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 0.5714,
+      "connection_status": "verified"
     },
     "153.136.170.195": {
       "port": 1304,
@@ -8298,8 +8341,8 @@
       "checked_at": 1798882813,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2504,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2254,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -8427,8 +8470,8 @@
       "checked_at": 1798880968,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2254,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -8541,19 +8584,19 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "153.188.195.151": {
       "port": 1580,
       "isp": "ocn.ne.jp",
-      "last_seen": 1798884567,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
       "checked_at": 1798884567,
       "published": false,
-      "state": "absent",
+      "state": "deprioritized",
       "openvpn_last_ok": null,
       "openvpn_last_ms": null,
-      "openvpn_failures": 4,
+      "openvpn_failures": 5,
       "openvpn_success_rate": 0.0,
       "connection_status": "tcp_failed"
     },
@@ -8584,15 +8627,6 @@
       "openvpn_failures": 2,
       "openvpn_success_rate": 0.5714,
       "connection_status": "tcp_failed"
-    },
-    "153.189.199.176": {
-      "port": 1947,
-      "isp": "ocn.ne.jp",
-      "last_seen": 1798283349,
-      "reputation": "unflagged",
-      "checked_at": 1798283349,
-      "published": false,
-      "state": "absent"
     },
     "153.194.11.188": {
       "port": 1418,
@@ -8657,7 +8691,7 @@
       "checked_at": 1798866572,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.875,
@@ -8708,10 +8742,10 @@
       "checked_at": 1798884567,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8571,
+      "openvpn_success_rate": 0.8636,
       "connection_status": "verified"
     },
     "153.204.24.23": {
@@ -8722,8 +8756,8 @@
       "checked_at": 1798879168,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.7917,
       "connection_status": "verified"
@@ -8768,10 +8802,10 @@
       "checked_at": 1798880968,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.7778,
+      "openvpn_success_rate": 0.8,
       "connection_status": "verified"
     },
     "153.206.60.165": {
@@ -8864,11 +8898,16 @@
     "153.213.14.135": {
       "port": 1623,
       "isp": "ocn.ne.jp",
-      "last_seen": 1798506566,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
-      "checked_at": 1798506566,
-      "published": false,
-      "state": "absent"
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
+      "openvpn_failures": 0,
+      "openvpn_success_rate": 1.0,
+      "connection_status": "verified"
     },
     "153.216.222.205": {
       "port": 1398,
@@ -8921,12 +8960,12 @@
       "last_seen": 1798880968,
       "reputation": "unflagged",
       "checked_at": 1798880968,
-      "published": true,
+      "published": false,
       "state": "ok",
       "openvpn_last_ok": 1798886362,
       "openvpn_last_ms": null,
-      "openvpn_failures": 1,
-      "openvpn_success_rate": 0.8,
+      "openvpn_failures": 2,
+      "openvpn_success_rate": 0.6667,
       "connection_status": "openvpn_failed"
     },
     "153.225.104.222": {
@@ -9065,10 +9104,10 @@
       "checked_at": 1798871954,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2253,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8333,
+      "openvpn_success_rate": 0.8421,
       "connection_status": "verified"
     },
     "159.28.242.14": {
@@ -9083,11 +9122,11 @@
     "160.86.199.142": {
       "port": 1602,
       "isp": "nuro.jp",
-      "last_seen": 1798844986,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798844986,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "160.86.204.44": {
       "port": 1758,
@@ -9160,7 +9199,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "175.128.174.15": {
       "port": 1588,
@@ -9288,8 +9327,8 @@
       "checked_at": 1798884567,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 3003,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2752,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.8333,
       "connection_status": "verified"
@@ -9388,10 +9427,10 @@
       "checked_at": 1798886938,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2752,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8333,
+      "openvpn_success_rate": 0.8421,
       "connection_status": "verified"
     },
     "180.11.151.249": {
@@ -9889,7 +9928,7 @@
       "checked_at": 1798886938,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2501,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
@@ -9912,7 +9951,7 @@
       "checked_at": 1798886362,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.7917,
@@ -9981,10 +10020,10 @@
       "checked_at": 1798880968,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2251,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.8571,
+      "openvpn_success_rate": 0.8667,
       "connection_status": "verified"
     },
     "180.199.53.195": {
@@ -10133,8 +10172,8 @@
       "checked_at": 1798886362,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 3004,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 3256,
       "openvpn_failures": 0,
       "openvpn_success_rate": 1.0,
       "connection_status": "verified"
@@ -10289,7 +10328,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "182.164.250.70": {
       "port": 1746,
@@ -10575,11 +10614,11 @@
     "203.165.155.236": {
       "port": 1927,
       "isp": "home.ne.jp",
-      "last_seen": 1798803562,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798781974,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "203.165.230.124": {
       "port": 1526,
@@ -10657,11 +10696,11 @@
     "210.143.74.241": {
       "port": 1566,
       "isp": "bbiq.jp",
-      "last_seen": 1798375147,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798358953,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "210.147.155.135": {
       "port": 1247,
@@ -10839,7 +10878,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "216.153.126.191": {
       "port": 1412,
@@ -10970,11 +11009,11 @@
     "218.228.192.151": {
       "port": 1240,
       "isp": "eonet.ne.jp",
-      "last_seen": 1798882813,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798879168,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "218.228.233.73": {
       "port": 1452,
@@ -11420,7 +11459,7 @@
       "reputation": "proxy",
       "checked_at": 1798877360,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "221.103.116.184": {
       "port": 1688,
@@ -11553,11 +11592,11 @@
     "221.44.201.239": {
       "port": 1726,
       "isp": "bbtec.net",
-      "last_seen": 1798792790,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798792790,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "221.44.205.161": {
       "port": 1692,
@@ -11798,7 +11837,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "222.8.54.173": {
       "port": 1702,
@@ -11976,10 +12015,10 @@
       "checked_at": 1798880968,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.875,
+      "openvpn_success_rate": 0.8824,
       "connection_status": "verified"
     },
     "223.219.1.70": {
@@ -12404,11 +12443,11 @@
     "36.14.180.163": {
       "port": 1679,
       "isp": "dion.ne.jp",
-      "last_seen": 1798668565,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798668565,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "36.14.213.219": {
       "port": 1986,
@@ -12590,11 +12629,11 @@
     "42.146.26.62": {
       "port": 1587,
       "isp": "home.ne.jp",
-      "last_seen": 1798873758,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798873758,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "42.146.98.78": {
       "port": 1570,
@@ -12604,10 +12643,10 @@
       "checked_at": 1798873758,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.9545,
+      "openvpn_success_rate": 0.9565,
       "connection_status": "verified"
     },
     "42.148.153.40": {
@@ -12952,11 +12991,11 @@
     "59.129.181.59": {
       "port": 1743,
       "isp": "dion.ne.jp",
-      "last_seen": 1798844098,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798825496,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "59.129.182.187": {
       "port": 1830,
@@ -13021,7 +13060,7 @@
       "checked_at": 1798879168,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.875,
@@ -13108,8 +13147,8 @@
       "checked_at": 1798886362,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 3002,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2754,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
       "connection_status": "verified"
@@ -13314,10 +13353,10 @@
       "checked_at": 1798877360,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 3003,
       "openvpn_failures": 0,
-      "openvpn_success_rate": 0.7,
+      "openvpn_success_rate": 0.7273,
       "connection_status": "verified"
     },
     "59.140.193.87": {
@@ -13382,11 +13421,11 @@
     "59.142.40.235": {
       "port": 1724,
       "isp": "dion.ne.jp",
-      "last_seen": 1798879168,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798861165,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "59.142.81.35": {
       "port": 1213,
@@ -13504,7 +13543,7 @@
       "reputation": "proxy",
       "checked_at": 1798886938,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "60.100.18.240": {
       "port": 1776,
@@ -13590,7 +13629,7 @@
       "reputation": "proxy",
       "checked_at": 1798875568,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "60.103.252.159": {
       "port": 1991,
@@ -13922,11 +13961,11 @@
     "60.116.41.237": {
       "port": 1918,
       "isp": "bbtec.net",
-      "last_seen": 1798877360,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798877360,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "60.117.114.35": {
       "port": 1903,
@@ -14026,11 +14065,11 @@
     "60.122.72.195": {
       "port": 1377,
       "isp": "bbtec.net",
-      "last_seen": 1798855772,
+      "last_seen": 1798888161,
       "reputation": "proxy",
-      "checked_at": 1798855772,
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "60.124.39.90": {
       "port": 1384,
@@ -14267,8 +14306,8 @@
       "checked_at": 1798868417,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2501,
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2252,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.75,
       "connection_status": "verified"
@@ -14449,10 +14488,10 @@
       "published": true,
       "state": "ok",
       "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2502,
-      "openvpn_failures": 0,
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
       "openvpn_success_rate": 0.7917,
-      "connection_status": "verified"
+      "connection_status": "openvpn_failed"
     },
     "60.151.222.133": {
       "port": 1356,
@@ -14594,7 +14633,7 @@
       "checked_at": 1798871954,
       "published": true,
       "state": "ok",
-      "openvpn_last_ok": 1798886938,
+      "openvpn_last_ok": 1798888161,
       "openvpn_last_ms": 2502,
       "openvpn_failures": 0,
       "openvpn_success_rate": 0.8333,
@@ -14721,11 +14760,11 @@
     "60.65.165.242": {
       "port": 1454,
       "isp": "bbtec.net",
-      "last_seen": 1798886362,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798886362,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "60.65.216.103": {
       "port": 1568,
@@ -14762,16 +14801,16 @@
     "60.67.45.189": {
       "port": 1213,
       "isp": "bbtec.net",
-      "last_seen": 1798808956,
+      "last_seen": 1798888161,
       "reputation": "unflagged",
-      "checked_at": 1798808956,
-      "published": false,
-      "state": "absent",
-      "openvpn_last_ok": 1798812564,
-      "openvpn_last_ms": null,
-      "openvpn_failures": 2,
+      "checked_at": 1798888161,
+      "published": true,
+      "state": "ok",
+      "openvpn_last_ok": 1798888161,
+      "openvpn_last_ms": 2502,
+      "openvpn_failures": 0,
       "openvpn_success_rate": 0.9167,
-      "connection_status": "tcp_failed"
+      "connection_status": "verified"
     },
     "60.67.97.81": {
       "port": 1433,
@@ -14899,11 +14938,11 @@
     "60.73.48.68": {
       "port": 1680,
       "isp": "bbtec.net",
-      "last_seen": 1798877360,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798877360,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "60.73.52.173": {
       "port": 1770,
@@ -14926,11 +14965,11 @@
     "60.73.70.60": {
       "port": 1941,
       "isp": "bbtec.net",
-      "last_seen": 1798871954,
+      "last_seen": 1798888161,
       "reputation": "proxy",
       "checked_at": 1798866572,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "60.74.233.194": {
       "port": 1957,
@@ -15167,11 +15206,11 @@
     "60.91.40.164": {
       "port": 1374,
       "isp": "bbtec.net",
-      "last_seen": 1798870225,
-      "reputation": "unknown",
-      "checked_at": 1798870225,
+      "last_seen": 1798888161,
+      "reputation": "proxy",
+      "checked_at": 1798888161,
       "published": false,
-      "state": "absent"
+      "state": "proxy"
     },
     "60.91.7.225": {
       "port": 1994,
@@ -15180,12 +15219,12 @@
       "reputation": "unflagged",
       "checked_at": 1798879168,
       "published": true,
-      "state": "ok",
+      "state": "retry",
       "openvpn_last_ok": 1798886938,
-      "openvpn_last_ms": 2503,
-      "openvpn_failures": 0,
-      "openvpn_success_rate": 0.6,
-      "connection_status": "verified"
+      "openvpn_last_ms": null,
+      "openvpn_failures": 1,
+      "openvpn_success_rate": 0.5625,
+      "connection_status": "tcp_failed"
     },
     "60.92.112.248": {
       "port": 1534,
@@ -15194,7 +15233,7 @@
       "reputation": "proxy",
       "checked_at": 1798886362,
       "published": false,
-      "state": "proxy"
+      "state": "absent"
     },
     "60.92.3.220": {
       "port": 1324,
